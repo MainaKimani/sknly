@@ -9,6 +9,7 @@ import {
   isLeft,
   isSoldOut,
   Page,
+  Photo,
   photosFor,
   pictureUrl,
   priceText,
@@ -27,19 +28,40 @@ import { ProductCard } from './product-card';
   template: `
     @if (product(); as product) {
       <article>
-        <div class="photos" [class.single]="photos().length === 1">
-          @for (photo of photos(); track photo.id; let place = $index) {
+        <div class="photos" [class.several]="all().length > 1">
+          @if (shown(); as photo) {
             <figure>
               <img
                 [src]="pictureUrl(photo.image)"
                 [alt]="photo.alt_text || product.name"
                 width="600"
                 height="800"
-                [attr.fetchpriority]="place ? null : 'high'"
+                fetchpriority="high"
               />
             </figure>
-          } @empty {
+          } @else {
             <p class="soft">No photo yet</p>
+          }
+          @if (all().length > 1) {
+            <ul class="thumbnails" aria-label="Photos">
+              @for (photo of all(); track photo.id) {
+                <li>
+                  <button
+                    type="button"
+                    [attr.aria-label]="'Photo ' + ($index + 1) + ' of ' + $count"
+                    [attr.aria-current]="photo.id === shown()?.id || null"
+                    (click)="shown.set(photo)"
+                  >
+                    <img
+                      [src]="pictureUrl(photo.thumbnail ?? photo.image)"
+                      alt=""
+                      width="60"
+                      height="80"
+                    />
+                  </button>
+                </li>
+              }
+            </ul>
           }
         </div>
 
@@ -151,25 +173,66 @@ import { ProductCard } from './product-card';
       display: grid;
     }
     .photos {
-      display: flex;
-      gap: 0.1875rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    figure {
-      flex: none;
       display: grid;
-      place-items: center;
+      width: fit-content;
       max-width: 88vw;
       margin-inline: auto;
+    }
+    figure {
+      display: grid;
+      place-items: center;
       overflow: hidden;
-      scroll-snap-align: center;
     }
     figure img {
       width: auto;
       height: min(54svh, 36rem);
       transform: scale(var(--photo-zoom));
+    }
+    /* One shape for all, so that nothing moves from one photo to the next. */
+    .several figure {
+      background: var(--well);
+    }
+    .several figure img {
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      object-position: center;
+      transform: none;
+    }
+    /* As wide as the photo above, however many there are. The rest is scrolled to. */
+    .thumbnails {
+      display: flex;
+      gap: 0.5rem;
+      width: 0;
+      min-width: 100%;
+      padding-top: 0.5rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+    .thumbnails li {
+      flex: none;
+    }
+    .thumbnails button {
+      display: block;
+      padding: 2px;
+      border: 2px solid transparent;
+      background: none;
+      cursor: pointer;
+    }
+    .thumbnails button:hover {
+      border-color: var(--line);
+    }
+    .thumbnails [aria-current] {
+      border-color: var(--primary);
+    }
+    .thumbnails button:focus-visible {
+      outline-offset: -4px;
+    }
+    .thumbnails img {
+      width: 3.75rem;
+      height: 5rem;
+      object-fit: cover;
     }
     .photos > p {
       margin: auto;
@@ -325,19 +388,18 @@ import { ProductCard } from './product-card';
         padding-top: 2rem;
       }
       .photos {
-        display: grid;
-        justify-items: center;
+        max-width: 100%;
         align-self: start;
       }
-      figure {
-        max-width: 100%;
-      }
       figure img {
-        height: calc(100svh - var(--header) - 6rem);
+        height: calc(100svh - var(--header) - 6rem - var(--thumbnails, 0rem));
         min-height: 28rem;
         max-height: 42rem;
         object-fit: cover;
         object-position: top;
+      }
+      .several {
+        --thumbnails: 7rem;
       }
       .facts {
         position: sticky;
@@ -378,7 +440,12 @@ export class ProductPage {
     return product && chosen(product, this.choice());
   });
   protected soldOut = computed(() => isSoldOut(this.product()!));
-  protected photos = computed(() => photosFor(this.product()!, this.variation()));
+  private photos = computed(() => photosFor(this.product()!, this.variation()));
+  /** Always in the same order, so that they do not move when one is chosen. */
+  protected all = computed(() => photosFor(this.product()!, null));
+  private first = computed<Photo | undefined>(() => this.photos()[0]);
+  /** The photo of what was chosen, until they look at another. */
+  protected shown = linkedSignal(() => this.first());
   protected price = computed(() => {
     const price = this.variation()?.price;
     return price != null ? shillings(price) : priceText(this.product()!);

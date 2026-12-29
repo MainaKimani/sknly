@@ -163,6 +163,31 @@ describe('product', () => {
     ]);
   });
 
+  it('shows one photo, and the one they choose from those below it', async () => {
+    const images = ['a', 'b', 'c'].map((id) => ({
+      ...{ ...photo, id, image: `/media/${id}.jpg`, is_primary: id === 'a' },
+      product_variations: id === 'c' ? ['m'] : [],
+    }));
+    const page = await openPage('/products/p1/tea-toner');
+    await page.answer(PRODUCTS + 'p1/', { ...sized, images });
+    const shown = () => page.find('figure img').getAttribute('src');
+    const chosen = () => page.find('.thumbnails [aria-current]').getAttribute('aria-label');
+    expect([shown(), chosen()]).toEqual(['/media/a.jpg', 'Photo 1 of 3']);
+    page.find('.thumbnails li:nth-child(2) button').click();
+    await page.settle();
+    expect([shown(), chosen()]).toEqual(['/media/b.jpg', 'Photo 2 of 3']);
+    // The size it shows.
+    page.find('fieldset label:last-child input').click();
+    await page.settle();
+    expect([shown(), chosen()]).toEqual(['/media/c.jpg', 'Photo 3 of 3']);
+  });
+
+  it('has no small photos when there is only one', async () => {
+    const page = await openPage('/products/p1/tea-toner');
+    await page.answer(PRODUCTS + 'p1/', sized);
+    expect(page.find('.thumbnails')).toBeNull();
+  });
+
   it('cannot be bought when sold out, but can be asked about', async () => {
     const page = await openPage('/products/p1/tea-toner');
     await page.answer(
