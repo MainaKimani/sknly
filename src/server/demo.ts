@@ -79,7 +79,13 @@ function find(query: Query): Product[] {
           ),
         )) &&
       words.every((word) =>
-        [each.name, each.description, each.tags, each.category.name]
+        [
+          each.name,
+          each.description,
+          each.tags,
+          each.category.name,
+          ...each.variations.map(({ sku }) => sku),
+        ]
           .join(' ')
           .toLowerCase()
           .includes(word),

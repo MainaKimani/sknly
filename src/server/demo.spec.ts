@@ -2,6 +2,7 @@
 import express from 'express';
 import { createServer } from 'node:http';
 import { AddressInfo } from 'node:net';
+import { content } from '../store/content';
 import { demo } from './demo';
 
 const server = createServer(express().use('/api', demo));
@@ -40,6 +41,15 @@ it('finds products', async () => {
   expect((await ask(`/products/${inIt[0].id}/`)).body.name).toBe(inIt[0].name);
   expect((await ask('/products/none/')).status).toBe(404);
   expect((await ask('/products/best-sellers/')).body.total_items).toBeGreaterThan(0);
+});
+
+it('has the photos that the pages ask for by product code', async () => {
+  const codes = JSON.stringify(content).match(/(?<=")SKN?-\d+(?=")/g)!;
+  expect(codes.length).toBeGreaterThan(2);
+  for (const code of codes) {
+    const { results } = (await ask(`/products/?search=${code}&page_size=1`)).body;
+    expect([code, results[0]?.images.length > 0]).toEqual([code, true]);
+  }
 });
 
 it('takes an order through to the end once it is paid', async () => {
