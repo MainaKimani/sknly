@@ -13,6 +13,8 @@ export interface ShopDetails {
   allow_pay_on_delivery: boolean;
   /** By which Blendy takes its bookings. Empty if customers cannot book by themselves. */
   booking_name: string;
+  /** Said on top of every page. Only a demo has one. */
+  notice?: string;
 }
 
 /** The business's contacts and how it delivers, from Blendy. */

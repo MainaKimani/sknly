@@ -1,0 +1,14 @@
+# The demo on Render: sample data, no backend and no database.
+services:
+  - type: web
+    name: sknly-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: NG_ALLOWED_HOSTS=$RENDER_EXTERNAL_HOSTNAME npm run serve:ssr:store
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.4
+      - key: DEMO
+        value: 'true'

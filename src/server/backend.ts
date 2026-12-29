@@ -14,9 +14,14 @@ function needed(name: string): string {
   return value;
 }
 
-/** Read when used, as the build loads this file without them. */
-export const blendyUrl = () => needed('BLENDY_URL').replace(/\/$/, '');
-export const storeId = () => needed('STORE_ID');
+/** Whether to show the store with sample data, without Blendy. */
+export const isDemo = () => process.env['DEMO'] === 'true';
+export const port = () => process.env['PORT'] || '4000';
+
+/** Read when used, as the build loads this file without them. In a demo the store answers itself. */
+export const blendyUrl = () =>
+  isDemo() ? `http://localhost:${port()}` : needed('BLENDY_URL').replace(/\/$/, '');
+export const storeId = () => (isDemo() ? 'demo' : needed('STORE_ID'));
 
 /**
  * Passes a request on to Blendy, saying which business it is about, so that

@@ -1,0 +1,10 @@
+[
+  {
+    "attribute": "Shade",
+    "values": ["Sakura Pink", "Orange"]
+  },
+  {
+    "attribute": "Size",
+    "values": ["S", "M", "L", "XL", "2XL"]
+  }
+]

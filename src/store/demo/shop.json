@@ -1,0 +1,30 @@
+{
+  "name": "SKNLY",
+  "contact_email": null,
+  "contact_phone": "+254725749163",
+  "address": "Covo Square, 2nd Floor, Gitanga Road, Lavington, Nairobi",
+  "delivery_fee": "0.00",
+  "delivery_zones": [
+    {
+      "id": "2819b57c-8f2f-47de-b1e5-c8ab988e67cf",
+      "name": "Lavington, Kilimani and Kileleshwa",
+      "fee": "250.00",
+      "note": "Sample area and fee"
+    },
+    {
+      "id": "99ed3fb0-621e-42c7-986f-cc9546debb04",
+      "name": "Outside Nairobi",
+      "fee": "700.00",
+      "note": "Sample area and fee"
+    },
+    {
+      "id": "73fef0f0-f603-4bef-ab1b-e1dfe07f91c3",
+      "name": "Rest of Nairobi",
+      "fee": "450.00",
+      "note": "Sample area and fee"
+    }
+  ],
+  "allow_pay_on_delivery": true,
+  "booking_name": "sknly",
+  "notice": "This is a demo. Nothing is charged, delivered or emailed."
+}

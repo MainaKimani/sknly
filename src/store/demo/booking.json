@@ -1,0 +1,79 @@
+{
+  "picks_person": "OPTIONAL",
+  "needs_approval": false,
+  "deposit": {
+    "deposit_type": "NONE",
+    "deposit_value": null,
+    "keeps_missed_deposit": true,
+    "free_change_hours": 24
+  },
+  "branches": [
+    {
+      "id": "91ca8def-c89a-4eff-807c-24ec1b557258",
+      "name": "Main Store",
+      "address": ""
+    }
+  ],
+  "services": [
+    {
+      "variation": "65f5ef53-f14e-47ba-9633-ca2ef3098779",
+      "name": "Facial",
+      "description": "Facial treatment by an in-house skin therapist.",
+      "price": "4500.00",
+      "minutes": 60,
+      "branches": ["91ca8def-c89a-4eff-807c-24ec1b557258"],
+      "people": [
+        {
+          "id": "26ba9ced-7254-41ac-b057-11fbac221c57",
+          "name": "Sample skin therapist",
+          "branches": ["91ca8def-c89a-4eff-807c-24ec1b557258"]
+        }
+      ]
+    },
+    {
+      "variation": "4f4465e3-fb06-46cf-a583-4a07379e506f",
+      "name": "Manicure",
+      "description": "Nail shaping, cuticle care and polish.",
+      "price": "1500.00",
+      "minutes": 45,
+      "branches": ["91ca8def-c89a-4eff-807c-24ec1b557258"],
+      "people": [
+        {
+          "id": "aa8f019f-a2fe-4a4b-8470-962c62c190ef",
+          "name": "Sample nail technician",
+          "branches": ["91ca8def-c89a-4eff-807c-24ec1b557258"]
+        }
+      ]
+    },
+    {
+      "variation": "3f8a4b91-7672-4ed9-9ea6-b5a9109c1515",
+      "name": "Pedicure",
+      "description": "Foot soak, exfoliation, nail care and polish.",
+      "price": "2000.00",
+      "minutes": 60,
+      "branches": ["91ca8def-c89a-4eff-807c-24ec1b557258"],
+      "people": [
+        {
+          "id": "aa8f019f-a2fe-4a4b-8470-962c62c190ef",
+          "name": "Sample nail technician",
+          "branches": ["91ca8def-c89a-4eff-807c-24ec1b557258"]
+        }
+      ]
+    },
+    {
+      "variation": "366499a6-550a-4cac-bffb-cd24f94cf829",
+      "name": "Skincare session",
+      "description": "A K95 skin scan and advice from our skin therapist.",
+      "price": "5000.00",
+      "minutes": 45,
+      "branches": ["91ca8def-c89a-4eff-807c-24ec1b557258"],
+      "people": [
+        {
+          "id": "26ba9ced-7254-41ac-b057-11fbac221c57",
+          "name": "Sample skin therapist",
+          "branches": ["91ca8def-c89a-4eff-807c-24ec1b557258"]
+        }
+      ]
+    }
+  ]
+}

@@ -6,13 +6,28 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
-import { passToBlendy } from './server/backend';
+import { isDemo, passToBlendy, port } from './server/backend';
+import { demo } from './server/demo';
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-app.use(['/api', '/media'], passToBlendy);
+if (isDemo()) {
+  // Not the real shop, so search engines should not find it.
+  app.use((_, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex');
+    next();
+  });
+  app.use('/api', demo);
+} else {
+  app.use(['/api', '/media'], passToBlendy);
+}
 
+// Their names stay the same when the photos change.
+app.use(
+  '/assets/product_images',
+  express.static(join(import.meta.dirname, '../browser/assets/product_images'), { maxAge: '5m' }),
+);
 app.use(
   express.static(join(import.meta.dirname, '../browser'), {
     maxAge: '1y',
@@ -29,10 +44,9 @@ app.use((req, res, next) => {
 });
 
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
-  const port = process.env['PORT'] || 4000;
-  app.listen(port, (error) => {
+  app.listen(port(), (error) => {
     if (error) throw error;
-    console.log(`The store is on http://localhost:${port}`);
+    console.log(`The store is on http://localhost:${port()}`);
   });
 }
 

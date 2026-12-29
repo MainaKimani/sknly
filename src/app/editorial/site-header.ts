@@ -9,7 +9,9 @@ import { Shop } from '../shared/shop';
   selector: 'app-site-header',
   imports: [RouterLink],
   template: `
-    @if (shop.delivery(); as delivery) {
+    @if (shop.details()?.notice; as notice) {
+      <p class="strip">{{ notice }}</p>
+    } @else if (shop.delivery(); as delivery) {
       <p class="strip">{{ delivery }}, free to collect</p>
     }
     <header>

@@ -1,0 +1,1844 @@
+[
+  {
+    "id": "ea7c0d6e-a980-4211-9297-9e2a92bf9d52",
+    "name": "Coffee-Toned Checked Blazer & Shorts Set",
+    "description": "Checked blazer with matching tailored shorts.",
+    "kind": "GOODS",
+    "category": {
+      "id": "028d593e-50f7-4787-97ce-e4f388174f94",
+      "name": "Suits & Sets"
+    },
+    "tags": "suit",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "f484df7c-39f7-4030-ae44-7c83a24c5204",
+        "image": "/assets/product_images/SK-161.jpg",
+        "thumbnail": "/assets/product_images/SK-161-small.jpg",
+        "alt_text": "Coffee-Toned Checked Blazer & Shorts Set",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["S"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "5f36043e-537f-40cb-8bb1-a332cbd78606",
+        "sku": "SK-161-S",
+        "price": 17800.0,
+        "in_stock": false,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "S"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6f79db72-2e86-498b-acfa-4bb058307c14",
+    "name": "Ivory Embroidered Skirt Set",
+    "description": "Embellished ivory jacket with a lace mermaid skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "028d593e-50f7-4787-97ce-e4f388174f94",
+      "name": "Suits & Sets"
+    },
+    "tags": "suit,best-seller",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "7b2a1415-960c-425a-9ee3-bd0451b4759e",
+        "image": "/assets/product_images/SK-117.jpg",
+        "thumbnail": "/assets/product_images/SK-117-small.jpg",
+        "alt_text": "Ivory Embroidered Skirt Set",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "3056a1c8-b18d-4151-bbc2-5020fb1c07c7",
+        "sku": "SK-117-L",
+        "price": 16000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c191167e-3b1b-4d07-b3b0-5aaeca929b4e",
+    "name": "Blush-Pink Peplum Skirt Set",
+    "description": "Buttoned peplum jacket with a long flowing skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "028d593e-50f7-4787-97ce-e4f388174f94",
+      "name": "Suits & Sets"
+    },
+    "tags": "suit",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "5875eedb-6f46-4b7f-ac0c-3c5ef1e5ae8d",
+        "image": "/assets/product_images/SK-116.jpg",
+        "thumbnail": "/assets/product_images/SK-116-small.jpg",
+        "alt_text": "Blush-Pink Peplum Skirt Set",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "d16d9979-4221-4419-87f0-635a5e7a097d",
+        "sku": "SK-116-L",
+        "price": 13500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d2287890-2bff-4896-a3f4-2acc5eda8a98",
+    "name": "Purple Blazer & Floral Skirt",
+    "description": "Purple blazer with a flower brooch and a floral skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "028d593e-50f7-4787-97ce-e4f388174f94",
+      "name": "Suits & Sets"
+    },
+    "tags": "suit",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "fae11a3f-8371-4747-a830-14d073d37126",
+        "image": "/assets/product_images/SK-101.jpg",
+        "thumbnail": "/assets/product_images/SK-101-small.jpg",
+        "alt_text": "Purple Blazer & Floral Skirt",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "9e3ff0c2-4f30-4a74-bccd-76e2714d9e7e",
+        "sku": "SK-101-M",
+        "price": 26000.0,
+        "in_stock": false,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "781fd67b-76cf-4727-b407-c640be008c25",
+    "name": "Grey Double-Breasted Skirt Suit",
+    "description": "Grey fitted jacket with a fluted midi skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "028d593e-50f7-4787-97ce-e4f388174f94",
+      "name": "Suits & Sets"
+    },
+    "tags": "suit",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "1d70e6ca-54df-434e-b4f3-1bf421202e32",
+        "image": "/assets/product_images/SK-076.jpg",
+        "thumbnail": "/assets/product_images/SK-076-small.jpg",
+        "alt_text": "Grey Double-Breasted Skirt Suit",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "a44661ab-090d-45f7-960e-2082d0bd76ae",
+        "sku": "SK-076-M",
+        "price": 19500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "386ec1de-d082-432d-9a87-2e13858f7d65",
+    "name": "Brown Trouser Suit",
+    "description": "Rust-brown asymmetric blazer with flared trousers.",
+    "kind": "GOODS",
+    "category": {
+      "id": "028d593e-50f7-4787-97ce-e4f388174f94",
+      "name": "Suits & Sets"
+    },
+    "tags": "suit",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "c1844559-a90f-4cb6-9e3e-03c88101d5d7",
+        "image": "/assets/product_images/SK-075.jpg",
+        "thumbnail": "/assets/product_images/SK-075-small.jpg",
+        "alt_text": "Brown Trouser Suit",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L", "XL"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "72c1ae4d-75a1-41d8-9886-b22dc78f5627",
+        "sku": "SK-075-L",
+        "price": 11500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      },
+      {
+        "id": "7ad7a73f-ca64-467b-aaba-60058978f27d",
+        "sku": "SK-075-XL",
+        "price": 11500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "XL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "97c93d5e-363f-4f40-b594-2ee9c19457bf",
+    "name": "Fuchsia Trouser Suit",
+    "description": "Single-button fuchsia blazer with flared trousers.",
+    "kind": "GOODS",
+    "category": {
+      "id": "028d593e-50f7-4787-97ce-e4f388174f94",
+      "name": "Suits & Sets"
+    },
+    "tags": "suit",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "1432849e-644f-4c82-8da8-432e938e44b0",
+        "image": "/assets/product_images/SK-074.jpg",
+        "thumbnail": "/assets/product_images/SK-074-small.jpg",
+        "alt_text": "Fuchsia Trouser Suit",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M", "L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "6b7c3d60-9ab9-4969-b442-0b3b422c786e",
+        "sku": "SK-074-M",
+        "price": 18500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "id": "28dd3e7e-f9fb-493c-a298-4ff6f100ce08",
+        "sku": "SK-074-L",
+        "price": 18500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "114fb4df-5de5-427b-ae82-4e979fd68389",
+    "name": "Coral Pink Pleated Cape Dress",
+    "description": "Pleated coral pink dress with a cape top and tie waist.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "42d567ea-232a-4015-bcf3-35a82e14cc7f",
+        "image": "/assets/product_images/SK-119.jpg",
+        "thumbnail": "/assets/product_images/SK-119-small.jpg",
+        "alt_text": "Coral Pink Pleated Cape Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "83068b1d-07b5-47e4-94e8-2a94a648c451",
+        "sku": "SK-119-L",
+        "price": 16500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c01d3b41-379e-403f-8c90-15d9a631ec1c",
+    "name": "Black Tiered Velvet-Look Dress",
+    "description": "Black velvet-look dress with a sheer yoke and ruffled cuffs.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress,best-seller",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "00d62cba-36db-4aca-9426-2e13a3d5693d",
+        "image": "/assets/product_images/SK-115.jpg",
+        "thumbnail": "/assets/product_images/SK-115-small.jpg",
+        "alt_text": "Black Tiered Velvet-Look Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "ba6f7d94-f4d3-42aa-93b8-f7a47c68c7cf",
+        "sku": "SK-115-M",
+        "price": 8500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bb6c1fe4-8e50-472c-b5b6-58dc733aa6dc",
+    "name": "Teal Tie-Neck Dress",
+    "description": "Teal polka-dot dress with a tie neck and pleated skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "537fe4a2-0d71-4a38-a4f8-892bdf1566a7",
+        "image": "/assets/product_images/SK-114.jpg",
+        "thumbnail": "/assets/product_images/SK-114-small.jpg",
+        "alt_text": "Teal Tie-Neck Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["2XL"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "e2ab87a5-09c9-4405-9f51-54a6e93572db",
+        "sku": "SK-114-2XL",
+        "price": 10000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "2XL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3fdc94ab-4bd4-4594-abe7-0ae368ff5d9c",
+    "name": "Black & Cream Panel Dress",
+    "description": "Black wrap-style dress with a cream panel and belted waist.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "52d4b871-85a2-4773-b9fc-68873e456ab8",
+        "image": "/assets/product_images/SK-113.jpg",
+        "thumbnail": "/assets/product_images/SK-113-small.jpg",
+        "alt_text": "Black & Cream Panel Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "7ca499ef-c0eb-4337-88d8-b8501e43636d",
+        "sku": "SK-113-M",
+        "price": 10500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6b88875a-8c63-4a11-86fb-0b93f96be97d",
+    "name": "Fuchsia Embellished Gown",
+    "description": "Floor-length gown with cape sleeves and beaded trim.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "b47b789e-2ee4-4ca4-b48c-3b8628d8214f",
+        "image": "/assets/product_images/SK-103.jpg",
+        "thumbnail": "/assets/product_images/SK-103-small.jpg",
+        "alt_text": "Fuchsia Embellished Gown",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "0c836c3b-ecb9-4c24-a6cf-be40d6aac91b",
+        "sku": "SK-103-L",
+        "price": 40000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0260098b-a44f-48a4-ba21-99376e39bbd5",
+    "name": "Burgundy Ruffle Dress",
+    "description": "Long-sleeved burgundy dress with a tie neck and ruffled skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "84040b2e-10bb-4222-9b5b-019c6c04d6b1",
+        "image": "/assets/product_images/SK-097.jpg",
+        "thumbnail": "/assets/product_images/SK-097-small.jpg",
+        "alt_text": "Burgundy Ruffle Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "37f3643f-8cce-4efc-badc-2d584f1b1ca7",
+        "sku": "SK-097-L",
+        "price": 14500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d1c58cf0-278f-49eb-89ae-7ce1815ba0f7",
+    "name": "Trunkshow Red Bow Dress",
+    "description": "Red satin-look dress with an oversized bow neckline.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "eeaf6a58-7ae2-4161-84b2-3d8516856987",
+        "image": "/assets/product_images/SK-095.jpg",
+        "thumbnail": "/assets/product_images/SK-095-small.jpg",
+        "alt_text": "Trunkshow Red Bow Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "60a1cf75-ba7a-4124-8824-74033059ac78",
+        "sku": "SK-095-M",
+        "price": 21000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c0461586-17b6-45d2-807a-aea78a51c39c",
+    "name": "Black Ankle-Length Dress",
+    "description": "Long-sleeved black dress with a sweetheart neckline.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "eb600281-4e3a-43ea-ac21-42970f1f2136",
+        "image": "/assets/product_images/SK-094.jpg",
+        "thumbnail": "/assets/product_images/SK-094-small.jpg",
+        "alt_text": "Black Ankle-Length Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M", "L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "f693a9ff-1caa-4466-9cde-229bdf28beb5",
+        "sku": "SK-094-M",
+        "price": 15000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "id": "52ceb9ed-6e8f-43db-a0fe-008584c72c64",
+        "sku": "SK-094-L",
+        "price": 15000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6c6f415c-f18c-446f-bbdc-7f365e9418a5",
+    "name": "Black Lace & Sequin Maxi",
+    "description": "Black maxi with a lace yoke, cap sleeves and a full skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "3ad9ed03-66d4-4bfe-b6c5-a0e449844348",
+        "image": "/assets/product_images/SK-093.jpg",
+        "thumbnail": "/assets/product_images/SK-093-small.jpg",
+        "alt_text": "Black Lace & Sequin Maxi",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "2812dcd9-8fc8-45c0-955c-a9d1b03fffeb",
+        "sku": "SK-093-M",
+        "price": 15000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fd6b6354-62a6-48f6-b6f5-7a36b7835684",
+    "name": "Red Tiered Lace Maxi",
+    "description": "Long-sleeved maxi with ruffled lace tiers.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "9f595a13-fed2-40f7-ba4a-fd5e10a97835",
+        "image": "/assets/product_images/SK-092.jpg",
+        "thumbnail": "/assets/product_images/SK-092-small.jpg",
+        "alt_text": "Red Tiered Lace Maxi",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "ad8e5e2a-3462-412b-8809-bf11f76af50e",
+        "sku": "SK-092-L",
+        "price": 19500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "332d740a-0056-44b9-8178-923838aa7a48",
+    "name": "Black Tiered Lace Maxi",
+    "description": "Long-sleeved maxi with ruffled lace tiers.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "696695db-eb17-4c54-9fd9-3b13702b0f07",
+        "image": "/assets/product_images/SK-091.jpg",
+        "thumbnail": "/assets/product_images/SK-091-small.jpg",
+        "alt_text": "Black Tiered Lace Maxi",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "a5e14bf8-3bf0-41cb-9795-de6753ab3c5d",
+        "sku": "SK-091-M",
+        "price": 19500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fb6a6846-7274-47e8-bdca-91224ded54bc",
+    "name": "Fuchsia Strappy Dress",
+    "description": "Square-neck fuchsia dress with wide straps and a flared skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "11606d56-ec52-4cf5-b743-8f5f3da37339",
+        "image": "/assets/product_images/SK-090.jpg",
+        "thumbnail": "/assets/product_images/SK-090-small.jpg",
+        "alt_text": "Fuchsia Strappy Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "5cc41b54-8294-431d-9691-a7a84c25c9da",
+        "sku": "SK-090-L",
+        "price": 15000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dfd100c4-3836-46f2-9358-1b6598bed9b8",
+    "name": "Red V-Neck Fit-and-Flare",
+    "description": "Red cap-sleeved dress with a notched V-neck and full skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "4684e7e1-77e9-44e6-a82a-533f64d5e4d7",
+        "image": "/assets/product_images/SK-089.jpg",
+        "thumbnail": "/assets/product_images/SK-089-small.jpg",
+        "alt_text": "Red V-Neck Fit-and-Flare",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "3f77e62f-3261-48f2-b440-ca15f47debec",
+        "sku": "SK-089-L",
+        "price": 13000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "940971b4-cf74-47c2-b95d-dba40242abaf",
+    "name": "Red Puff-Sleeve Maxi",
+    "description": "Flowing red maxi with a high neck and full sleeves.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "5ae250ce-8473-4ea0-8e13-2015174b2f08",
+        "image": "/assets/product_images/SK-088.jpg",
+        "thumbnail": "/assets/product_images/SK-088-small.jpg",
+        "alt_text": "Red Puff-Sleeve Maxi",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "375ca3f8-0ea0-456d-9dbe-e40922b84995",
+        "sku": "SK-088-L",
+        "price": 15500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b2309a95-8e79-4ee6-92d1-b523f28ebf1b",
+    "name": "Brown Cape-Sleeve Maxi",
+    "description": "Column maxi with a draped chiffon cape sleeve.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "4ac25a48-5be7-40be-befe-0382d3d6bfa9",
+        "image": "/assets/product_images/SK-087.jpg",
+        "thumbnail": "/assets/product_images/SK-087-small.jpg",
+        "alt_text": "Brown Cape-Sleeve Maxi",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "5d26783a-0623-4eb9-a0b6-063fcb6e0f04",
+        "sku": "SK-087-M",
+        "price": 24500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "38eb3abc-1a27-4d46-b048-7e44e654c323",
+    "name": "Rose-Pink Cape-Sleeve Maxi",
+    "description": "Column maxi with a draped chiffon cape sleeve.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "4f44c8d8-4d64-42aa-bff6-c4143eb36436",
+        "image": "/assets/product_images/SK-086.jpg",
+        "thumbnail": "/assets/product_images/SK-086-small.jpg",
+        "alt_text": "Rose-Pink Cape-Sleeve Maxi",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "ab7faa60-8a44-44a9-821c-84fe5e01450d",
+        "sku": "SK-086-L",
+        "price": 24500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cb89e8e3-2ace-41c1-852b-c8c71a6f863e",
+    "name": "Black Polka-Dot Lace Maxi",
+    "description": "Fitted polka-dot maxi with sheer flared panels at the hem.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "23e1fd26-513f-4c39-8806-61329b009706",
+        "image": "/assets/product_images/SK-085.jpg",
+        "thumbnail": "/assets/product_images/SK-085-small.jpg",
+        "alt_text": "Black Polka-Dot Lace Maxi",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["S", "M", "2XL"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "8f32a38b-3e0d-4ba8-9104-7b88cbc761c5",
+        "sku": "SK-085-S",
+        "price": 15500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "S"
+          }
+        ]
+      },
+      {
+        "id": "ff3ac94e-77ca-4924-9cbe-824554010a4a",
+        "sku": "SK-085-M",
+        "price": 15500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "id": "2e41079b-c59f-48be-9482-fa306afc8d79",
+        "sku": "SK-085-2XL",
+        "price": 15500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "2XL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5653297f-0ca7-4a2d-9688-37be86c68f12",
+    "name": "Red Top & Skirt Set",
+    "description": "Red cropped button top with a long fitted skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "e1d0ddf4-fc30-4822-b814-8394131ffe93",
+        "image": "/assets/product_images/SK-084.jpg",
+        "thumbnail": "/assets/product_images/SK-084-small.jpg",
+        "alt_text": "Red Top & Skirt Set",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "69036ec7-1c96-4e3f-98f4-e8ceb9cbb141",
+        "sku": "SK-084-L",
+        "price": 19500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6c6547a3-2c0f-4985-a889-adde171703b0",
+    "name": "Black Bow-Neck Shirt Dress",
+    "description": "Black dress with sheer sleeves, a bow neck and a textured skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "7239995b-3d80-4c87-8b3e-946e0b0dd9d1",
+        "image": "/assets/product_images/SK-083.jpg",
+        "thumbnail": "/assets/product_images/SK-083-small.jpg",
+        "alt_text": "Black Bow-Neck Shirt Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M", "L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "f4429a15-8ac6-494a-b32d-0e0648cec3ec",
+        "sku": "SK-083-M",
+        "price": 19500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "id": "3ff2731a-57d9-4455-8e23-f49835cb3f2b",
+        "sku": "SK-083-L",
+        "price": 19500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dbea015f-7673-43ed-be73-fe8e9e203835",
+    "name": "Green Full-Skirt Dress",
+    "description": "Emerald long-sleeved dress with a sweeping full skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "a2ef1b03-20ae-4602-8ddc-c00fd7ea23e2",
+        "image": "/assets/product_images/SK-073.jpg",
+        "thumbnail": "/assets/product_images/SK-073-small.jpg",
+        "alt_text": "Green Full-Skirt Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "23dcf1b2-eaa1-4f4c-a7cb-58471fced630",
+        "sku": "SK-073-M",
+        "price": 18000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1c497a53-8c3e-41f3-be52-bb6583f28a86",
+    "name": "Black Belted Dress",
+    "description": "Black coat-style dress with wide sleeves and a gold-buckle belt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "d269408e-188b-4161-bb67-4fbd193226b7",
+        "image": "/assets/product_images/SK-071.jpg",
+        "thumbnail": "/assets/product_images/SK-071-small.jpg",
+        "alt_text": "Black Belted Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["S"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "81517a58-c711-4f07-9922-99de173ba0b9",
+        "sku": "SK-071-S",
+        "price": 40000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "S"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a4a05c68-33e3-493f-80b2-0ffef425eef7",
+    "name": "Coral Shirt Dress",
+    "description": "Coral long-sleeved dress with a tie neck and pleated skirt.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "a7ed4ebd-a58e-4f4b-b411-ab5e2899e463",
+        "image": "/assets/product_images/SK-069.jpg",
+        "thumbnail": "/assets/product_images/SK-069-small.jpg",
+        "alt_text": "Coral Shirt Dress",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["XL", "2XL"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "12556747-713d-4636-a85d-75b81a62d95d",
+        "sku": "SK-069-XL",
+        "price": 15500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "XL"
+          }
+        ]
+      },
+      {
+        "id": "9ea56e55-fdcc-41b4-9eeb-3c55d615d72b",
+        "sku": "SK-069-2XL",
+        "price": 15500.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "2XL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "81b31ada-035e-4ffc-a7eb-99cb86746058",
+    "name": "Lilac Floral Lace Midi",
+    "description": "Short-sleeved lilac midi with floral lace appliqué.",
+    "kind": "GOODS",
+    "category": {
+      "id": "097345e8-1efa-435e-b4a0-f3d199875743",
+      "name": "Dresses"
+    },
+    "tags": "dress",
+    "duration_minutes": null,
+    "measured": "",
+    "images": [
+      {
+        "id": "d48c75d7-c03e-45e3-97f9-8a2c85e27dd0",
+        "image": "/assets/product_images/SK-068.jpg",
+        "thumbnail": "/assets/product_images/SK-068-small.jpg",
+        "alt_text": "Lilac Floral Lace Midi",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Size",
+        "values": ["M", "L"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "1c792539-c5c9-4755-92ba-307087f498f2",
+        "sku": "SK-068-M",
+        "price": 22000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "M"
+          }
+        ]
+      },
+      {
+        "id": "6203cb04-a6fc-47c2-bcf5-2ff7f5429b2b",
+        "sku": "SK-068-L",
+        "price": 22000.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Size",
+            "value": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d2f67f7d-c318-4560-a85a-15978fa141f2",
+    "name": "Colour-Changing Lip Balm",
+    "description": "Tinted balm that adds a soft pop of colour.",
+    "kind": "GOODS",
+    "category": {
+      "id": "ce4b4a8e-a0ee-41fe-babe-003104255089",
+      "name": "Lip Care"
+    },
+    "tags": "lips,best-seller",
+    "duration_minutes": null,
+    "measured": "3.6 g",
+    "images": [
+      {
+        "id": "3be2fd3b-5bec-43c7-8462-2d903394a0e4",
+        "image": "/assets/product_images/SKN-009-ORANGE.jpg",
+        "thumbnail": "/assets/product_images/SKN-009-ORANGE-small.jpg",
+        "alt_text": "Colour-Changing Lip Balm",
+        "is_primary": true,
+        "product_variations": ["9afa233c-0377-476a-9ddb-21040e79d0d5"]
+      },
+      {
+        "id": "74cc56dc-53d6-4616-a1f6-bf2ac65c8bc0",
+        "image": "/assets/product_images/SKN-009-PINK.jpg",
+        "thumbnail": "/assets/product_images/SKN-009-PINK-small.jpg",
+        "alt_text": "Colour-Changing Lip Balm",
+        "is_primary": false,
+        "product_variations": ["8f278242-c7f1-424c-8499-686081b72a46"]
+      }
+    ],
+    "available_options": [
+      {
+        "attribute": "Shade",
+        "values": ["Sakura Pink", "Orange"]
+      }
+    ],
+    "variations": [
+      {
+        "id": "8f278242-c7f1-424c-8499-686081b72a46",
+        "sku": "SKN-009-PINK",
+        "price": 1400.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Shade",
+            "value": "Sakura Pink"
+          }
+        ]
+      },
+      {
+        "id": "9afa233c-0377-476a-9ddb-21040e79d0d5",
+        "sku": "SKN-009-ORANGE",
+        "price": 1400.0,
+        "in_stock": true,
+        "options": [
+          {
+            "attribute": "Shade",
+            "value": "Orange"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b21ba296-024a-477a-9426-14b2e2b840f3",
+    "name": "Enzyme Facial Cleanser",
+    "description": "Dense-foam facial cleanser that leaves skin feeling fresh and clean.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "cleanser,best-seller",
+    "duration_minutes": null,
+    "measured": "90 ml",
+    "images": [
+      {
+        "id": "1a3c41d9-d85c-4ead-8a75-713febd73d32",
+        "image": "/assets/product_images/SKN-010.jpg",
+        "thumbnail": "/assets/product_images/SKN-010-small.jpg",
+        "alt_text": "Enzyme Facial Cleanser",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "6243f741-f3f7-401d-baa3-a4282562b407",
+        "sku": "SKN-010",
+        "price": 1800.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "9f69fe9c-dc76-4fe4-9b99-ab2b63a07d8a",
+    "name": "Collagen Firming Cream",
+    "description": "Recombinant type III collagen cream that firms and helps reduce visible wrinkles.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "moisturiser,concern-ageing",
+    "duration_minutes": null,
+    "measured": "30 g",
+    "images": [
+      {
+        "id": "f57e6153-8ebd-4565-99b8-9774cf2e4ac2",
+        "image": "/assets/product_images/SKN-008.jpg",
+        "thumbnail": "/assets/product_images/SKN-008-small.jpg",
+        "alt_text": "Collagen Firming Cream",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "78c5bb39-bc00-438a-a7b2-51681c29a064",
+        "sku": "SKN-008",
+        "price": 2800.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "d8501512-f631-4d2b-95a7-a69b342082c6",
+    "name": "SPF 50 Sunscreen Cream",
+    "description": "Lightweight, non-greasy, water-resistant facial sunscreen with UVA/UVB and blue light protection.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "sunscreen,concern-sun-damage",
+    "duration_minutes": null,
+    "measured": "50 g",
+    "images": [
+      {
+        "id": "9b3597d7-d105-485e-82ca-be16a244270d",
+        "image": "/assets/product_images/SKN-007.jpg",
+        "thumbnail": "/assets/product_images/SKN-007-small.jpg",
+        "alt_text": "SPF 50 Sunscreen Cream",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "ce34ec40-4664-4ad7-a2a3-8ed4f599bd73",
+        "sku": "SKN-007",
+        "price": 2000.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "ef8f33f3-d704-4299-ac4e-aaa84a09ae35",
+    "name": "Hyaluronic Acid Hydrating Face Mask",
+    "description": "Box of 5 sheet masks, 25 ml each, for deep hydration and smoother, suppler skin.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "mask,concern-dryness",
+    "duration_minutes": null,
+    "measured": "125 ml",
+    "images": [
+      {
+        "id": "4faa2b42-458b-4338-8c6e-04430041ae33",
+        "image": "/assets/product_images/SKN-006.jpg",
+        "thumbnail": "/assets/product_images/SKN-006-small.jpg",
+        "alt_text": "Hyaluronic Acid Hydrating Face Mask",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "1833e6f4-98a0-47ff-a3d8-e6937a4a146d",
+        "sku": "SKN-006",
+        "price": 2000.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "6e61dd2c-60ae-446d-ab1e-06c12f07a243",
+    "name": "Acne Cream",
+    "description": "Targeted cream that helps clear and prevent breakouts, soothe redness and control oil.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "treatment,concern-acne",
+    "duration_minutes": null,
+    "measured": "50 g",
+    "images": [
+      {
+        "id": "88eeffde-8c38-480d-b05f-8b5ba3922a6a",
+        "image": "/assets/product_images/SKN-005.jpg",
+        "thumbnail": "/assets/product_images/SKN-005-small.jpg",
+        "alt_text": "Acne Cream",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "853c0e21-6af3-436d-a6e8-70bcce97b1b2",
+        "sku": "SKN-005",
+        "price": 3100.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "1dd72ee4-2088-4dfe-89f2-66d8bcdda7ae",
+    "name": "Acne Treatment Serum",
+    "description": "Targeted serum that helps reduce breakouts and calm inflammation.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "serum,concern-acne",
+    "duration_minutes": null,
+    "measured": "50 ml",
+    "images": [
+      {
+        "id": "7b8d52c9-8c8e-4d01-8620-7984b9487bf4",
+        "image": "/assets/product_images/SKN-004.jpg",
+        "thumbnail": "/assets/product_images/SKN-004-small.jpg",
+        "alt_text": "Acne Treatment Serum",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "c079dd33-7517-4a7a-8c6f-646f3734400e",
+        "sku": "SKN-004",
+        "price": 3000.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "1aa82b16-d6d7-40df-872a-2c6569e7c572",
+    "name": "Tea Tree Acne Toner",
+    "description": "Purifying toner that helps control breakouts, balance oil and refine pores.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "toner,concern-acne",
+    "duration_minutes": null,
+    "measured": "120 ml",
+    "images": [
+      {
+        "id": "f9a65930-c2f4-42ee-b5b0-276afe840479",
+        "image": "/assets/product_images/SKN-003.jpg",
+        "thumbnail": "/assets/product_images/SKN-003-small.jpg",
+        "alt_text": "Tea Tree Acne Toner",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "d1169d21-80cb-4ac2-9e89-30d26bcea2db",
+        "sku": "SKN-003",
+        "price": 1600.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "00de5ba6-6fa5-4aa0-9624-e7318ef8cc85",
+    "name": "Turmeric Cleansing Mousse",
+    "description": "Brightening daily foam cleanser with a silicone brush.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "cleanser,concern-dullness",
+    "duration_minutes": null,
+    "measured": "100 ml",
+    "images": [
+      {
+        "id": "c2e368b7-e1bf-45c5-baea-1cb4dc82e019",
+        "image": "/assets/product_images/SKN-002.jpg",
+        "thumbnail": "/assets/product_images/SKN-002-small.jpg",
+        "alt_text": "Turmeric Cleansing Mousse",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "06dfa184-dfd2-468c-8c12-1ad09ffb2e38",
+        "sku": "SKN-002",
+        "price": 1400.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "82a7508c-fc97-4854-a98f-b168216646b8",
+    "name": "Collagen Cleansing Mousse",
+    "description": "Gentle foaming cleanser with a built-in brush. Lifts dirt and oil, helps unclog pores and supports the skin barrier.",
+    "kind": "GOODS",
+    "category": {
+      "id": "8cd8db85-d613-4f17-a065-80f65165ccdb",
+      "name": "Skincare"
+    },
+    "tags": "cleanser,concern-acne",
+    "duration_minutes": null,
+    "measured": "150 ml",
+    "images": [
+      {
+        "id": "786f9aef-1bd7-474f-88ae-266dc9d3e787",
+        "image": "/assets/product_images/SKN-001.jpg",
+        "thumbnail": "/assets/product_images/SKN-001-small.jpg",
+        "alt_text": "Collagen Cleansing Mousse",
+        "is_primary": true,
+        "product_variations": []
+      }
+    ],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "f2943b08-4462-4184-9aa6-a76fb999a3ff",
+        "sku": "SKN-001",
+        "price": 1400.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "544a511d-d71b-4063-8555-a0a433c9099c",
+    "name": "Skincare session",
+    "description": "A K95 skin scan and advice from our skin therapist.",
+    "kind": "SERVICE",
+    "category": {
+      "id": "05c40caa-c9ac-40ce-ad43-8c506fe68854",
+      "name": "Skin sessions"
+    },
+    "tags": "skin",
+    "duration_minutes": 45,
+    "measured": "",
+    "images": [],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "366499a6-550a-4cac-bffb-cd24f94cf829",
+        "sku": "SVC-004",
+        "price": 5000.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "5d246a29-26ff-4f18-8edf-d98be65eab01",
+    "name": "Facial",
+    "description": "Facial treatment by an in-house skin therapist.",
+    "kind": "SERVICE",
+    "category": {
+      "id": "9084fd94-8de5-414c-9eaa-41cee1886b25",
+      "name": "Spa"
+    },
+    "tags": "spa",
+    "duration_minutes": 60,
+    "measured": "",
+    "images": [],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "65f5ef53-f14e-47ba-9633-ca2ef3098779",
+        "sku": "SVC-001",
+        "price": 4500.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "dc3a978a-ffd4-4594-acd5-8de733e5ca13",
+    "name": "Pedicure",
+    "description": "Foot soak, exfoliation, nail care and polish.",
+    "kind": "SERVICE",
+    "category": {
+      "id": "9084fd94-8de5-414c-9eaa-41cee1886b25",
+      "name": "Spa"
+    },
+    "tags": "spa",
+    "duration_minutes": 60,
+    "measured": "",
+    "images": [],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "3f8a4b91-7672-4ed9-9ea6-b5a9109c1515",
+        "sku": "SVC-003",
+        "price": 2000.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  },
+  {
+    "id": "23f6d5c4-97db-4369-88e6-44b63880d01c",
+    "name": "Manicure",
+    "description": "Nail shaping, cuticle care and polish.",
+    "kind": "SERVICE",
+    "category": {
+      "id": "9084fd94-8de5-414c-9eaa-41cee1886b25",
+      "name": "Spa"
+    },
+    "tags": "spa",
+    "duration_minutes": 45,
+    "measured": "",
+    "images": [],
+    "available_options": [],
+    "variations": [
+      {
+        "id": "4f4465e3-fb06-46cf-a583-4a07379e506f",
+        "sku": "SVC-002",
+        "price": 1500.0,
+        "in_stock": true,
+        "options": []
+      }
+    ]
+  }
+]
