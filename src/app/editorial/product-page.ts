@@ -124,8 +124,8 @@ import { ProductCard } from './product-card';
       </article>
 
       @if (others().length) {
-        <section class="section" aria-labelledby="others">
-          <h2 id="others" class="wrap">More {{ product.category!.name.toLowerCase() }}</h2>
+        <section class="section wrap" aria-labelledby="others">
+          <h2 id="others">More {{ product.category!.name.toLowerCase() }}</h2>
           <ul class="shelf">
             @for (other of others(); track other.id) {
               <li><app-product-card [product]="other" /></li>
