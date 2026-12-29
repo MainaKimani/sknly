@@ -46,6 +46,7 @@ export const shop = {
   delivery_fee: '300.00',
   delivery_zones: [] as { id: string; name: string; fee: string; note: string }[],
   allow_pay_on_delivery: false,
+  booking_name: 'duka',
 };
 
 /** Another business than SKNLY, as the template serves them all. */
@@ -59,9 +60,45 @@ export const content: Content = {
     { slug: 'acne', name: 'Acne', from: { tag: 'concern-acne' } },
   ],
   home: [
+    {
+      type: 'hero',
+      label: 'Our shop',
+      slides: [
+        {
+          ...{ heading: 'Soap and more', text: 'All of it.', photo: 'H-1', wall: '#eee' },
+          button: { label: 'Shop soap', to: '/shop/soap' },
+        },
+        {
+          ...{ heading: 'Our salon', text: 'Come in.', photo: '/salon.jpg', wall: '#eee' },
+          button: { label: 'Visit', to: '/shop' },
+        },
+      ],
+    },
+    {
+      ...{ type: 'services', heading: 'Salon', text: 'By appointment.' },
+      ...{ category: 'Spa', page: '/care' },
+    },
     { type: 'categories', heading: 'Categories', pictures: { Skincare: 'SKN-1' } },
     { type: 'products', heading: 'Best sellers', collection: 'best-sellers' },
     { type: 'visit', heading: 'Visit', text: 'Come.' },
+  ],
+  pages: [
+    {
+      slug: 'care',
+      title: 'Care',
+      description: 'We care.',
+      sections: [
+        {
+          ...{ type: 'services', heading: 'Our care', text: 'By appointment.' },
+          ...{ category: 'Spa', page: '/care' },
+        },
+        {
+          ...{ type: 'booking', heading: 'Book', text: 'Choose.' },
+          ...{ category: 'Spa', message: 'I would like to come.' },
+        },
+        { type: 'steps', heading: 'How', steps: [{ heading: 'Call', text: 'Any day.' }] },
+      ],
+    },
   ],
 };
 
@@ -98,6 +135,13 @@ export async function openPage(url: string) {
       if (!found) throw new Error(`No button "${label}" in: ${element.textContent}`);
       found.click();
       await settle();
+    },
+    /** Answers the one request with this in its address. */
+    answerWhere: async (name: string, value: string, body: object) => {
+      const sent = http.expectOne(({ params }) => params.get(name) === value);
+      sent.flush(body);
+      await settle();
+      return sent.request;
     },
     /** Answers the one request that is about this path. */
     answer: async (path: string, body: object | null, status = 200) => {

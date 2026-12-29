@@ -26,13 +26,15 @@ import {
           />
         }
       </div>
-      <h3>{{ product().name }}</h3>
-      <p class="tabular">{{ price() }}</p>
-      @if (soldOut()) {
-        <p class="soft">Sold out</p>
-      } @else if (sizes().length) {
-        <p class="soft">{{ sizes().length > 1 ? 'Sizes' : 'Size' }} {{ sizes().join(', ') }}</p>
-      }
+      <div class="words">
+        <h3>{{ product().name }}</h3>
+        <p class="price">{{ price() }}</p>
+        @if (soldOut()) {
+          <p class="soft">Sold out</p>
+        } @else if (sizes().length) {
+          <p class="soft">{{ sizes().length > 1 ? 'Sizes' : 'Size' }} {{ sizes().join(', ') }}</p>
+        }
+      </div>
     </a>
   `,
   styles: `
@@ -42,31 +44,24 @@ import {
     }
     .photo {
       aspect-ratio: 3 / 4;
-      margin-bottom: 0.75rem;
-      background: var(--tint);
-      overflow: hidden;
-    }
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
     }
     .gone img {
-      opacity: 0.55;
+      opacity: 0.5;
     }
-    h3 {
-      font-weight: 500;
+    .words {
+      display: grid;
+      gap: 0.125rem;
+      padding-top: 0.875rem;
+      font-size: 0.875rem;
     }
     a:hover h3 {
       text-decoration: underline;
-      text-underline-offset: 0.25em;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.3em;
     }
-    p {
+    .price {
       font-size: 0.9375rem;
-    }
-    .tabular {
-      font-weight: 600;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
     }
   `,

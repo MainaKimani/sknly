@@ -23,8 +23,18 @@ const SORTS = [
     @if (isUnknown()) {
       <app-not-found />
     } @else {
-      <div class="wrap page">
-        <h1>{{ heading() }}</h1>
+      <div class="page wrap">
+        <div class="top">
+          <h1>{{ heading() }}</h1>
+
+          <p class="soft" aria-live="polite">
+            @if (found(); as found) {
+              {{ found.total_items === 1 ? '1 item' : found.total_items + ' items' }}
+            } @else if (!failed()) {
+              Loading…
+            }
+          </p>
+        </div>
 
         <div class="tools">
           @if (sizes().length) {
@@ -43,7 +53,7 @@ const SORTS = [
           }
           @if (canSort()) {
             <label>
-              Order
+              <span>Order</span>
               <select (change)="go({ sort: $any($event.target).value || null })">
                 @for (each of sorts; track each.value) {
                   <option [value]="each.value" [selected]="each.value === (sort() ?? '')">
@@ -54,14 +64,6 @@ const SORTS = [
             </label>
           }
         </div>
-
-        <p class="soft" aria-live="polite">
-          @if (found(); as found) {
-            {{ found.total_items === 1 ? '1 item' : found.total_items + ' items' }}
-          } @else if (!failed()) {
-            Loading…
-          }
-        </p>
 
         @if (found(); as found) {
           @if (found.results.length) {
@@ -120,50 +122,70 @@ const SORTS = [
   `,
   styles: `
     .page {
-      padding-block: 2rem 5rem;
+      padding-bottom: 6rem;
     }
-    .tools {
+    .top {
       display: flex;
       flex-wrap: wrap;
-      align-items: end;
+      align-items: baseline;
+      gap: 0.25rem 1.25rem;
+      padding-block: clamp(2rem, 5vw, 4rem) 1rem;
+    }
+    /* Stays under the header, as sizes are what people look for most. */
+    .tools {
+      position: sticky;
+      top: var(--header);
+      z-index: 5;
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 1rem 2rem;
-      margin: 1.5rem 0 1rem;
+      gap: 0.5rem;
+      min-height: 3.5rem;
+      margin-bottom: 0.75rem;
+      background: var(--paper);
+      font-size: 0.9375rem;
     }
     fieldset {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    legend,
-    label {
-      font-size: 0.9375rem;
-      font-weight: 600;
+      align-items: center;
+      min-width: 0;
+      margin-left: -0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
     legend {
-      margin-bottom: 0.375rem;
+      position: absolute;
+      clip-path: inset(50%);
     }
-    fieldset button,
-    select {
-      min-width: 2.75rem;
-      min-height: 2.75rem;
-      padding: 0 0.75rem;
-      border: 1px solid var(--ink-soft);
-      border-radius: 0;
-      background: var(--paper);
+    fieldset button {
+      flex: none;
+      min-width: 2.5rem;
+      height: 2.75rem;
+      padding: 0 0.5rem;
+      border: 0;
+      background: none;
     }
     fieldset button[aria-pressed='true'] {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    fieldset button:focus-visible {
+      outline-offset: -2px;
+    }
+    label {
+      flex: none;
+      margin-left: auto;
+    }
+    label span {
+      position: absolute;
+      clip-path: inset(50%);
     }
     select {
-      display: block;
-      margin-top: 0.375rem;
-      font-weight: 400;
-    }
-    .shelf {
-      margin-top: 1rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 0;
+      background: var(--paper);
+      text-align: right;
     }
     .none {
       padding-block: 3rem;
@@ -176,8 +198,9 @@ const SORTS = [
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 1rem 1.5rem;
-      margin-top: 3.5rem;
+      margin-top: 5rem;
     }
   `,
 })

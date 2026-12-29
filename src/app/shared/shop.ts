@@ -11,6 +11,8 @@ export interface ShopDetails {
   delivery_fee: string;
   delivery_zones: { id: string; name: string; fee: string; note: string }[];
   allow_pay_on_delivery: boolean;
+  /** By which Blendy takes its bookings. Empty if customers cannot book by themselves. */
+  booking_name: string;
 }
 
 /** The business's contacts and how it delivers, from Blendy. */

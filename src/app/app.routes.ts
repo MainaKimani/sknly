@@ -1,7 +1,11 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./editorial/home').then((m) => m.Home) },
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./editorial/sections-page').then((m) => m.SectionsPage),
+  },
   { path: 'shop', loadComponent: () => import('./editorial/listing').then((m) => m.Listing) },
   {
     path: 'shop/:category',
@@ -17,5 +21,10 @@ export const routes: Routes = [
     loadComponent: () => import('./editorial/product-page').then((m) => m.ProductPage),
   },
   { path: 'bag', loadComponent: () => import('./editorial/bag-page').then((m) => m.BagPage) },
+  // The pages of the content file.
+  {
+    path: ':page',
+    loadComponent: () => import('./editorial/sections-page').then((m) => m.SectionsPage),
+  },
   { path: '**', loadComponent: () => import('./editorial/not-found').then((m) => m.NotFound) },
 ];

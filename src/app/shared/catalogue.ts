@@ -35,6 +35,8 @@ export interface Product {
   name: string;
   description: string;
   category: Category | null;
+  /** Of a service. */
+  duration_minutes?: number | null;
   /** Such as "50 ml". */
   measured: string;
   images: Photo[];

@@ -3,23 +3,30 @@
 *::after {
   box-sizing: border-box;
 }
+:root {
+  --header: 4rem;
+  --edge: 1.25rem;
+  --ease: cubic-bezier(0.22, 0.7, 0.16, 1);
+}
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: calc(var(--header) + 1rem);
 }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1rem/1.55 var(--font-text);
+  font: 400 1rem/1.6 var(--font-text);
 }
 h1,
 h2,
 h3,
 p,
 ul,
+ol,
 dl,
 dd,
+figure,
 fieldset {
   margin: 0;
   padding: 0;
@@ -33,11 +40,12 @@ ul {
 }
 h1,
 h2 {
-  font: 400 2rem/1.12 var(--font-display);
+  font: 400 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem) / 1.15 var(--font-display);
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 h3 {
-  font: 600 1rem/1.4 var(--font-text);
+  font: 400 0.9375rem/1.45 var(--font-text);
 }
 img {
   display: block;
@@ -57,66 +65,109 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 3px solid var(--action);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
+}
+main {
+  min-height: 60vh;
 }
 main:focus {
   outline: none;
 }
 
 .wrap {
-  width: min(100% - 2.5rem, 84rem);
+  width: min(100% - 2 * var(--edge), 76rem);
   margin-inline: auto;
 }
 .section {
-  padding-block: clamp(3rem, 7vw, 6rem);
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+/* White follows white here, so one gap is enough. */
+app-categories + app-products-row > .section,
+app-steps + app-booking > .section,
+app-booking + app-collections > .section {
+  padding-top: 0;
 }
 .soft {
   color: var(--ink-soft);
 }
+.lead {
+  font-size: 1.125rem;
+}
+
+/* Filled only for buying and booking. Everything else is a link. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
-  padding: 0.75rem 1.75rem;
-  border: 1px solid var(--action);
-  background: var(--action);
-  color: var(--on-action);
-  font-weight: 600;
+  min-height: 3.375rem;
+  padding: 0.75rem 2.5rem;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
   text-decoration: none;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
-.button:hover {
-  background: var(--action-strong);
-  border-color: var(--action-strong);
-}
+.button:hover,
 .button.plain {
   background: transparent;
-  border-color: var(--ink);
   color: var(--ink);
 }
 .button.plain:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 .link {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-weight: 600;
-  text-underline-offset: 0.3em;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.link:hover {
+  color: var(--primary);
 }
 .unlined {
   text-decoration: none;
 }
 .unlined:hover {
+  color: inherit;
   text-decoration: underline;
-  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
 }
+
 .shelf {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 0.75rem;
+  gap: 2.25rem 0.75rem;
+}
+.photo {
+  background: var(--well);
+  overflow: hidden;
+}
+.photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transform: scale(var(--photo-zoom));
+}
+
+.icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .hidden {
   position: absolute;
@@ -132,24 +183,63 @@ main:focus {
   left: 1rem;
   z-index: 20;
   padding: 0.75rem 1rem;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 .skip:focus {
   top: 1rem;
 }
+
+/* Panels that come in from a side of the page. */
+dialog.panel {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--edge) 2rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+dialog.panel::backdrop {
+  background: rgb(53 10 30 / 0.45);
+}
+.panel .close {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 4rem;
+  margin-left: -0.6875rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
 @media (min-width: 48rem) {
-  h1,
-  h2 {
-    font-size: 2.75rem;
+  :root {
+    --header: 5rem;
+    --edge: 2.5rem;
   }
   .shelf {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 3rem 1.25rem;
+    gap: 4rem 2rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+  dialog.panel[open] {
+    animation: come 0.45s var(--ease);
+  }
+  @keyframes come {
+    from {
+      transform: var(--from);
+    }
+  }
+}
+/* The menu is under the name. */
+@media (min-width: 60rem) {
+  :root {
+    --header: 7.25rem;
   }
 }

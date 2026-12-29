@@ -13,9 +13,7 @@ import { Shop } from '../shared/shop';
         <ul>
           @for (item of store.menu; track item.label) {
             <li>
-              <a class="link unlined" [routerLink]="item.path" [fragment]="item.fragment">{{
-                item.label
-              }}</a>
+              <a class="link unlined" [routerLink]="item.path">{{ item.label }}</a>
             </li>
           }
         </ul>
@@ -49,27 +47,29 @@ import { Shop } from '../shared/shop';
   `,
   styles: `
     footer {
-      padding-block: 3rem;
-      background: var(--ink);
-      color: var(--paper);
+      padding-block: 4rem 3rem;
+      border-top: 1px solid var(--line);
     }
     .wrap {
       display: grid;
-      gap: 2rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
     }
     .brand {
-      font: 400 clamp(3.5rem, 12vw, 8rem) / 0.9 var(--font-display);
+      grid-column: 1 / -1;
+      font: 400 2.25rem/1 var(--font-display);
+      letter-spacing: 0.09em;
     }
     .link {
       font-weight: 400;
-    }
-    :focus-visible {
-      outline-color: var(--paper);
     }
     @media (min-width: 48rem) {
       .wrap {
         grid-template-columns: 1fr auto auto;
         gap: 5rem;
+      }
+      .brand {
+        grid-column: auto;
       }
     }
   `,

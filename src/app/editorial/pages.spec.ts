@@ -25,6 +25,76 @@ describe('home', () => {
   });
 });
 
+describe('home hero', () => {
+  it('has its words and button even if the photo cannot be found', async () => {
+    const page = await openPage('/');
+    await page.answerWhere('search', 'H-1', pageOf());
+    expect(page.find('h1').textContent).toBe('Soap and more');
+    expect(page.find('app-hero a').getAttribute('href')).toBe('/shop/soap');
+    expect(page.find('.slide img')).toBe(page.find('.slide:last-child img'));
+  });
+
+  it('shows a picture of its own, and has a button for each slide', async () => {
+    const page = await openPage('/');
+    await page.answerWhere('search', 'H-1', pageOf(product({ images: [photo] })));
+    expect(page.find('.slide:last-child img').getAttribute('src')).toBe('/salon.jpg');
+    expect(page.find('[aria-label="Slide 2: Our salon"]')).toBeTruthy();
+  });
+});
+
+describe('home services', () => {
+  it('say how long they take and what they cost', async () => {
+    const page = await openPage('/');
+    await page.answer('/api/organization/shop/', shop);
+    await page.answerWhere(
+      'kind',
+      'SERVICE',
+      pageOf(
+        product({
+          ...{ name: 'Facial', duration_minutes: 60 },
+          category: { id: 'c2', name: 'Spa' },
+        }),
+      ),
+    );
+    expect(page.text()).toContain('60 minutes, KSh 1,000');
+    expect(decodeURIComponent(page.find<HTMLAnchorElement>('app-services a').href)).toContain(
+      'Hello Duka, I would like to book: Facial.',
+    );
+  });
+});
+
+describe('home categories', () => {
+  it('are those of the content file, with the photo chosen there', async () => {
+    const page = await openPage('/');
+    await page.answer(
+      CATEGORIES,
+      pageOf({ id: 'c0', name: 'Shoes' }, { id: 'c1', name: 'Skincare' }),
+    );
+    const { params } = await page.answerWhere(
+      'category',
+      'c1',
+      pageOf(product({ images: [photo] })),
+    );
+    expect(params.get('search')).toBe('SKN-1');
+    expect(page.find('app-categories a').getAttribute('href')).toBe('/shop/skincare');
+    expect(page.text()).not.toContain('Shoes');
+  });
+});
+
+describe('a page of the content file', () => {
+  it('has its own title and heading, also when there are no services', async () => {
+    const page = await openPage('/care');
+    await page.answerWhere('kind', 'SERVICE', pageOf());
+    expect(page.find('h1').textContent).toBe('Our care');
+    expect(page.text()).toContain('Any day.');
+    expect(document.title).toBe('Care | Duka');
+  });
+
+  it('is missing if the content file does not have it', async () => {
+    expect((await openPage('/nothing')).text()).toContain('This page is not here');
+  });
+});
+
 describe('listing', () => {
   it('lists a category by its name in the address', async () => {
     const page = await openPage('/shop/skincare?size=M&sort=-price&page=2');
@@ -84,7 +154,7 @@ describe('product', () => {
     page.find('input').click();
     await page.settle();
     await page.press('Add to bag');
-    expect(page.text()).toContain('Added to your bag.');
+    expect(TestBed.inject(Bag).justAdded()?.variation).toBe('s');
     expect(TestBed.inject(Bag).lines()).toEqual([
       {
         ...{ variation: 's', product: 'p1', name: 'Tea Toner', sku: 'S', options: 'S' },

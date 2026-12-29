@@ -105,7 +105,7 @@ import { Shop } from '../shared/shop';
     }
     .photo {
       aspect-ratio: 3 / 4;
-      background: var(--tint);
+      background: var(--well);
     }
     img {
       width: 100%;
@@ -114,7 +114,8 @@ import { Shop } from '../shared/shop';
       object-position: top;
     }
     h2 {
-      font: 600 1rem/1.4 var(--font-text);
+      font: 400 1rem/1.4 var(--font-text);
+      letter-spacing: 0;
     }
     .price,
     .total {
@@ -159,7 +160,7 @@ import { Shop } from '../shared/shop';
     }
     .end {
       padding-top: 1.25rem;
-      border-top: 1px solid var(--ink);
+      border-top: 1px solid var(--line);
     }
     .total {
       display: flex;

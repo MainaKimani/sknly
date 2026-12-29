@@ -1,25 +1,27 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { catchError, forkJoin, map, of } from 'rxjs';
-import { Category, Page, photosFor, pictureUrl, Product, slug } from '../../shared/catalogue';
+import { forkJoin, map, of } from 'rxjs';
+import { Category, slug } from '../../shared/catalogue';
 import { SectionOf } from '../../shared/content';
+import { Pictures } from '../../shared/pictures';
 
-/** Each category that has something to buy, with the photo chosen for it. */
+/** The categories of the content file, each with the photo chosen for it. */
 @Component({
   selector: 'app-categories',
   imports: [RouterLink],
   template: `
     @if (tiles.value(); as tiles) {
-      @if (tiles.length > 1) {
+      @if (tiles.length) {
         <section class="section wrap" aria-labelledby="categories">
           <h2 id="categories">{{ section().heading }}</h2>
           <ul>
-            @for (tile of tiles; track tile.id) {
+            @for (tile of tiles; track tile.name) {
               <li>
                 <a [routerLink]="['/shop', tile.slug]">
-                  <img [src]="tile.photo" alt="" width="600" height="800" loading="lazy" />
+                  <div class="photo">
+                    <img [src]="tile.photo" alt="" width="600" height="800" loading="lazy" />
+                  </div>
                   <span>{{ tile.name }}</span>
                 </a>
               </li>
@@ -30,68 +32,60 @@ import { SectionOf } from '../../shared/content';
     }
   `,
   styles: `
+    h2 {
+      text-align: center;
+    }
     ul {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: clamp(0.75rem, 4vw, 3.5rem);
+      margin-top: clamp(1.75rem, 4vw, 3rem);
+    }
+    li {
+      flex: 0 1 16rem;
     }
     a {
       display: block;
-      background: var(--tint);
+      text-align: center;
       text-decoration: none;
     }
-    img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      object-position: top;
+    .photo {
+      aspect-ratio: 3 / 4;
     }
     span {
       display: block;
-      padding: 0.875rem 1rem 1rem;
-      font: 400 1.375rem/1.2 var(--font-display);
+      padding-top: 1rem;
     }
     a:hover span {
       text-decoration: underline;
       text-decoration-thickness: 1px;
-      text-underline-offset: 0.25em;
-    }
-    @media (min-width: 48rem) {
-      ul {
-        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-        gap: 1.25rem;
-      }
-      span {
-        font-size: 1.625rem;
-      }
+      text-underline-offset: 0.45em;
     }
   `,
 })
 export class Categories {
-  private http = inject(HttpClient);
+  private pictures = inject(Pictures);
   readonly section = input.required<SectionOf<'categories'>>();
   readonly categories = input.required<Category[]>();
 
   protected tiles = rxResource({
-    params: () => this.categories(),
+    params: () => {
+      const { pictures } = this.section();
+      return Object.entries(pictures).flatMap(([name, search]) => {
+        const category = this.categories().find((each) => each.name === name);
+        return category ? [{ name, params: { category: category.id, search } }] : [];
+      });
+    },
     stream: ({ params }) =>
-      (params.length ? forkJoin(params.map((each) => this.tile(each))) : of([])).pipe(
-        map((tiles) => tiles.filter((tile) => tile !== null)),
-      ),
+      (params.length
+        ? forkJoin(
+            params.map(({ name, params }) =>
+              this.pictures
+                .first({ url: '/api/products/', params })
+                .pipe(map((photo) => ({ name, photo, slug: slug(name) }))),
+            ),
+          )
+        : of([])
+      ).pipe(map((tiles) => tiles.filter(({ photo }) => photo))),
   });
-
-  private tile(category: Category) {
-    const picture = this.section().pictures[category.name];
-    const params = { category: category.id, page_size: 1, ...(picture && { search: picture }) };
-    return this.http.get<Page<Product>>('/api/products/', { params }).pipe(
-      map(({ results: [product] }) => {
-        if (!product?.images.length) return null;
-        const photo = pictureUrl(photosFor(product, null)[0].image);
-        return { id: category.id, name: category.name, slug: slug(category.name), photo };
-      }),
-      // One that failed is only left out.
-      catchError(() => of(null)),
-    );
-  }
 }

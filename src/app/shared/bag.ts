@@ -35,6 +35,9 @@ export class Bag {
   /** False until this browser's own bag was read. The server never knows it. */
   readonly isReady = signal(false);
 
+  /** What was put in last, until it was shown. */
+  readonly justAdded = signal<Line | null>(null);
+
   constructor() {
     afterNextRender(() => {
       this.read();
@@ -46,20 +49,27 @@ export class Bag {
 
   add(product: Product, variation: Variation, photo: string | null): void {
     const has = this.lines().find((line) => line.variation === variation.id);
-    if (has) return this.setQuantity(variation.id, has.quantity + 1);
-    this.write([
-      ...this.lines(),
-      {
-        variation: variation.id,
-        product: product.id,
-        name: product.name,
-        sku: variation.sku,
-        options: variation.options.map(({ value }) => value).join(', '),
-        price: variation.price ?? 0,
-        photo,
-        quantity: 1,
-      },
-    ]);
+    if (has) this.setQuantity(variation.id, has.quantity + 1);
+    else {
+      this.write([
+        ...this.lines(),
+        {
+          variation: variation.id,
+          product: product.id,
+          name: product.name,
+          sku: variation.sku,
+          options: variation.options.map(({ value }) => value).join(', '),
+          price: variation.price ?? 0,
+          photo,
+          quantity: 1,
+        },
+      ]);
+    }
+    this.justAdded.set(this.lines().find((line) => line.variation === variation.id)!);
+  }
+
+  seen(): void {
+    this.justAdded.set(null);
   }
 
   setQuantity(variation: string, quantity: number): void {

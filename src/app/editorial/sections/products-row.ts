@@ -28,12 +28,9 @@ import { ProductCard } from '../product-card';
   `,
   styles: `
     .top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0 2rem;
-      margin-bottom: 1.5rem;
+      display: grid;
+      justify-items: center;
+      margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
     }
   `,
 })

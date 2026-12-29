@@ -26,16 +26,18 @@ import { ProductCard } from './product-card';
   imports: [NotFound, ProductCard, RouterLink],
   template: `
     @if (product(); as product) {
-      <article class="wrap">
+      <article>
         <div class="photos" [class.single]="photos().length === 1">
           @for (photo of photos(); track photo.id; let place = $index) {
-            <img
-              [src]="pictureUrl(photo.image)"
-              [alt]="photo.alt_text || product.name"
-              width="600"
-              height="800"
-              [attr.fetchpriority]="place ? null : 'high'"
-            />
+            <figure>
+              <img
+                [src]="pictureUrl(photo.image)"
+                [alt]="photo.alt_text || product.name"
+                width="600"
+                height="800"
+                [attr.fetchpriority]="place ? null : 'high'"
+              />
+            </figure>
           } @empty {
             <p class="soft">No photo yet</p>
           }
@@ -77,57 +79,53 @@ import { ProductCard } from './product-card';
           @if (soldOut()) {
             <p class="state">Sold out. Ask us whether more is coming.</p>
           } @else {
-            <button type="button" class="button" (click)="add()">Add to bag</button>
+            <p class="state" aria-live="polite">
+              @if (missing(); as missing) {
+                Choose a {{ missing.toLowerCase() }} first.
+              }
+            </p>
+            <div class="buy">
+              <button type="button" class="button" (click)="add()">Add to bag</button>
+            </div>
           }
-          <div aria-live="polite">
-            @if (missing(); as missing) {
-              <p class="state">Choose a {{ missing.toLowerCase() }} first.</p>
-            } @else if (added()) {
-              <p class="state">
-                Added to your bag. <a class="link" routerLink="/bag">See your bag</a>
-              </p>
-            }
-          </div>
           @if (ask(); as ask) {
-            <a class="button plain" [href]="ask" target="_blank" rel="noopener"
-              >Ask about it on WhatsApp</a
-            >
+            <a class="link" [href]="ask" target="_blank" rel="noopener">Ask about it on WhatsApp</a>
           }
 
           @if (product.description) {
             <p class="about">{{ product.description }}</p>
           }
-          <dl>
-            @if (product.measured) {
-              <div>
-                <dt>Contents</dt>
-                <dd>{{ product.measured }}</dd>
-              </div>
-            }
-            @if (shop.details(); as shop) {
-              @for (zone of shop.delivery_zones; track zone.id) {
+          @if (product.measured) {
+            <p class="soft">{{ product.measured }}</p>
+          }
+          @if (shop.details(); as shop) {
+            <details>
+              <summary>Delivery and collection</summary>
+              <dl>
+                @for (zone of shop.delivery_zones; track zone.id) {
+                  <div>
+                    <dt>{{ zone.name }}</dt>
+                    <dd>{{ +zone.fee ? shillings(zone.fee) : 'Free' }}</dd>
+                  </div>
+                } @empty {
+                  <div>
+                    <dt>Delivery</dt>
+                    <dd>{{ +shop.delivery_fee ? shillings(shop.delivery_fee) : 'Free' }}</dd>
+                  </div>
+                }
                 <div>
-                  <dt>{{ zone.name }}</dt>
-                  <dd>{{ +zone.fee ? 'Delivery ' + shillings(zone.fee) : 'Free delivery' }}</dd>
+                  <dt>Collecting from {{ shop.address || 'the shop' }}</dt>
+                  <dd>Free</dd>
                 </div>
-              } @empty {
-                <div>
-                  <dt>Delivery</dt>
-                  <dd>{{ +shop.delivery_fee ? shillings(shop.delivery_fee) : 'Free' }}</dd>
-                </div>
-              }
-              <div>
-                <dt>Collecting from the shop</dt>
-                <dd>Free</dd>
-              </div>
-            }
-          </dl>
+              </dl>
+            </details>
+          }
         </div>
       </article>
 
       @if (others().length) {
-        <section class="section wrap" aria-labelledby="others">
-          <h2 id="others">More {{ product.category!.name.toLowerCase() }}</h2>
+        <section class="section" aria-labelledby="others">
+          <h2 id="others" class="wrap">More {{ product.category!.name.toLowerCase() }}</h2>
           <ul class="shelf">
             @for (other of others(); track other.id) {
               <li><app-product-card [product]="other" /></li>
@@ -151,28 +149,29 @@ import { ProductCard } from './product-card';
   styles: `
     article {
       display: grid;
-      gap: 1.5rem;
-      padding-block: 0 2rem;
     }
     .photos {
       display: flex;
-      margin-inline: -1.25rem;
+      gap: 0.1875rem;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      scrollbar-width: none;
     }
-    .photos img {
-      flex: 0 0 88%;
-      width: 88%;
-      height: auto;
-      max-height: 36rem;
-      object-fit: contain;
-      scroll-snap-align: start;
+    figure {
+      flex: none;
+      display: grid;
+      place-items: center;
+      max-width: 88vw;
+      margin-inline: auto;
+      overflow: hidden;
+      scroll-snap-align: center;
     }
-    .photos.single img {
-      flex-basis: 100%;
-      width: 100%;
+    figure img {
+      width: auto;
+      height: min(54svh, 36rem);
+      transform: scale(var(--photo-zoom));
     }
-    .photos p {
+    .photos > p {
       margin: auto;
       padding: 8rem 1rem;
     }
@@ -180,25 +179,27 @@ import { ProductCard } from './product-card';
       display: grid;
       align-content: start;
       justify-items: start;
-      gap: 0.75rem;
+      gap: 0.5rem;
+      padding: 1.25rem var(--edge) 0;
     }
-    .facts > .button {
-      width: 100%;
+    h1 {
+      font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
+      text-wrap: pretty;
     }
     .price {
-      font-size: 1.25rem;
-      font-weight: 600;
+      font-size: 1.125rem;
       font-variant-numeric: tabular-nums;
     }
     fieldset {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      gap: 0.375rem;
+      margin-top: 1.25rem;
     }
     legend {
-      margin-bottom: 0.375rem;
-      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--ink-soft);
+      font-size: 0.9375rem;
     }
     label {
       position: relative;
@@ -215,74 +216,142 @@ import { ProductCard } from './product-card';
     label > span {
       display: grid;
       place-items: center;
-      min-width: 3.25rem;
+      min-width: 3.5rem;
       min-height: 3rem;
-      padding: 0 1rem;
-      border: 1px solid var(--ink-soft);
+      padding: 0 1.125rem;
+      border: 1px solid var(--line);
+      transition: border-color 0.2s;
+    }
+    label:hover > span {
+      border-color: var(--ink);
     }
     label input:checked + span {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: var(--paper);
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
     }
     label input:focus-visible + span {
-      outline: 3px solid var(--action);
+      outline: 2px solid var(--primary);
       outline-offset: 3px;
     }
-    .gone > span {
+    .gone > span,
+    .gone:hover > span {
       border-color: var(--line);
+      background: linear-gradient(
+        to top right,
+        transparent calc(50% - 0.5px),
+        var(--line) calc(50% - 0.5px) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      );
       color: var(--ink-soft);
-      text-decoration: line-through;
     }
     .gone input {
       cursor: not-allowed;
     }
     .state {
-      font-weight: 600;
+      min-height: 1.6em;
+      color: var(--primary);
+      font-weight: 500;
+    }
+    /* Within reach of the thumb for as long as the product is on the screen. */
+    .buy {
+      position: sticky;
+      bottom: 0;
+      z-index: 4;
+      width: calc(100% + 2 * var(--edge));
+      margin-inline: calc(-1 * var(--edge));
+      padding: 0.75rem var(--edge);
+      background: var(--paper);
+    }
+    .buy .button {
+      width: 100%;
     }
     .about {
-      max-width: 36rem;
+      max-width: 34rem;
       margin-top: 1rem;
-      font-size: 1.0625rem;
+    }
+    details {
+      width: 100%;
+      margin-top: 1.25rem;
+      border-block: 1px solid var(--line);
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3.5rem;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: '';
+      width: 0.875rem;
+      height: 0.875rem;
+      background:
+        linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat;
+    }
+    details[open] summary::after {
+      background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
     }
     dl {
-      width: 100%;
-      margin-top: 0.5rem;
+      padding-bottom: 1.25rem;
+      font-size: 0.9375rem;
     }
     dl div {
       display: flex;
       justify-content: space-between;
       gap: 1.5rem;
-      padding-block: 0.625rem;
-      border-top: 1px solid var(--line);
+      padding-block: 0.3125rem;
+    }
+    dt {
+      color: var(--ink-soft);
     }
     dd {
-      text-align: right;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
     section .shelf {
-      margin-top: 1.75rem;
+      margin-top: 2rem;
     }
     @media (min-width: 56rem) {
       article {
-        grid-template-columns: minmax(0, 1fr) minmax(22rem, 1fr);
-        gap: 4rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        width: min(100% - 2 * var(--edge), 76rem);
+        margin-inline: auto;
         padding-top: 2rem;
       }
       .photos {
         display: grid;
+        justify-items: center;
         align-self: start;
-        margin: 0;
-        overflow: visible;
       }
-      .photos img,
-      .photos.single img {
-        width: 100%;
-        max-height: 46rem;
+      figure {
+        max-width: 100%;
+      }
+      figure img {
+        height: calc(100svh - var(--header) - 6rem);
+        min-height: 28rem;
+        max-height: 42rem;
+        object-fit: cover;
+        object-position: top;
       }
       .facts {
         position: sticky;
-        top: 7rem;
+        top: var(--header);
+        align-self: start;
+        width: 100%;
+        max-width: 34rem;
+        padding: 1rem 0 3rem 4rem;
+      }
+      .buy {
+        position: static;
+        width: 100%;
+        margin: 0;
+        padding: 0;
       }
     }
   `,
@@ -336,7 +405,6 @@ export class ProductPage {
 
   /** The option still to choose, once they tried to add it. */
   protected missing = signal('');
-  protected added = signal(false);
 
   protected isLeft = isLeft;
   protected pictureUrl = pictureUrl;
@@ -354,14 +422,12 @@ export class ProductPage {
     effect(() => {
       this.id();
       this.missing.set('');
-      this.added.set(false);
     });
   }
 
   protected choose(attribute: string, value: string): void {
     this.choice.update((choice) => ({ ...choice, [attribute]: value }));
     this.missing.set('');
-    this.added.set(false);
   }
 
   protected add(): void {
@@ -371,6 +437,5 @@ export class ProductPage {
     if (!variation) return;
     const [photo] = this.photos();
     this.bag.add(product, variation, photo ? pictureUrl(photo.thumbnail ?? photo.image) : null);
-    this.added.set(true);
   }
 }

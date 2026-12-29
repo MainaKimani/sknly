@@ -29,7 +29,6 @@ import { Shop } from '../../shared/shop';
     }
     address {
       margin: 1rem 0 0.5rem;
-      font-weight: 600;
     }
     @media (min-width: 48rem) {
       section {

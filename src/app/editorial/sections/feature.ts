@@ -9,10 +9,8 @@ import { SmartLink } from '../smart-link';
     <section [id]="section().id" [attr.aria-labelledby]="section().id + '-heading'">
       <div class="wrap section">
         <h2 [id]="section().id + '-heading'">{{ section().heading }}</h2>
-        <div>
-          <p>{{ section().text }}</p>
-          <app-smart-link [link]="section().button" />
-        </div>
+        <p class="lead">{{ section().text }}</p>
+        <app-smart-link look="button" [link]="section().button" />
       </div>
     </section>
   `,
@@ -22,21 +20,17 @@ import { SmartLink } from '../smart-link';
     }
     .wrap {
       display: grid;
-      gap: 1.5rem 4rem;
+      justify-items: center;
+      gap: 1.75rem;
+      text-align: center;
     }
     h2 {
-      font-size: clamp(2.25rem, 5vw, 4rem);
+      max-width: 16ch;
+      font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
+      line-height: 1.1;
     }
     p {
-      max-width: 34rem;
-      margin-bottom: 1.75rem;
-      font-size: 1.125rem;
-    }
-    @media (min-width: 48rem) {
-      .wrap {
-        grid-template-columns: 1fr 1fr;
-        align-items: end;
-      }
+      max-width: 35rem;
     }
   `,
 })
