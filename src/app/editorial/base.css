@@ -1,0 +1,155 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--font-text);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+h1,
+h2 {
+  font: 400 2rem/1.12 var(--font-display);
+  text-wrap: balance;
+}
+h3 {
+  font: 600 1rem/1.4 var(--font-text);
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 84rem);
+  margin-inline: auto;
+}
+.section {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.soft {
+  color: var(--ink-soft);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--action);
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover {
+  background: var(--action-strong);
+  border-color: var(--action-strong);
+}
+.button.plain {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.button.plain:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+}
+.unlined {
+  text-decoration: none;
+}
+.unlined:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 0.75rem;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus {
+  top: 1rem;
+}
+@media (min-width: 48rem) {
+  h1,
+  h2 {
+    font-size: 2.75rem;
+  }
+  .shelf {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3rem 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

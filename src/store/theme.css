@@ -1,0 +1,18 @@
+/* SKNLY's look. The template only uses these names, so another business is another file. */
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+
+:root {
+  --font-display: 'Marcellus', 'Optima', serif;
+  --font-text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  --paper: #ffffff;
+  --tint: #fce6ef; /* petal */
+  --second: #d8c7f0; /* lilac */
+  --ink: #3b0b22; /* wine */
+  --ink-soft: #79495f;
+  --line: #ebc9d7;
+  --action: #b80d57; /* hibiscus */
+  --action-strong: #92063f;
+  --on-action: #ffffff;
+}
