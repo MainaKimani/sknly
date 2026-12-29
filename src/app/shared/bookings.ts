@@ -27,15 +27,21 @@ const format = (options: Intl.DateTimeFormatOptions, locale = 'en-GB') =>
   new Intl.DateTimeFormat(locale, { timeZone: KENYA, ...options });
 const clocks = format({ hour: 'numeric', minute: '2-digit', hour12: true });
 const longDays = format({ weekday: 'long', day: 'numeric', month: 'long' });
-const shortDays = format({ weekday: 'short', day: 'numeric', month: 'short' });
+const weekdays = format({ weekday: 'short' });
+const dates = format({ day: 'numeric' });
+const datesOfMonths = format({ day: 'numeric', month: 'long' });
 const isoDays = format({ year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA');
 
 /** "9:30 am", wherever the customer's own clock is. */
 export const clock = (time: string) => clocks.format(new Date(time));
 /** "Wednesday 30 December", of a time or a day. */
 export const longDay = (time: string) => longDays.format(new Date(time)).replace(',', '');
-/** "Wed 30 Dec". */
-export const shortDay = (day: string) => shortDays.format(new Date(day)).replace(',', '');
+/** "Wed". */
+export const weekday = (day: string) => weekdays.format(new Date(day));
+/** "30". */
+export const dateOf = (day: string) => dates.format(new Date(day));
+/** "30 December". */
+export const dateAndMonth = (day: string) => datesOfMonths.format(new Date(day));
 export const today = () => isoDays.format(new Date());
 export const daysAfter = (day: string, days: number) =>
   new Date(Date.parse(day) + days * 86_400_000).toISOString().slice(0, 10);
@@ -65,6 +71,14 @@ export class Bookings {
     const offer = this.asked.hasValue() ? this.asked.value() : null;
     return offer?.deposit.deposit_type === 'NONE' ? offer : null;
   });
+
+  /** It is certain that nothing can be booked here, and not only still loading. */
+  readonly isOff = computed(
+    () =>
+      !!this.shop.details() &&
+      !this.offer() &&
+      (!this.address() || ['resolved', 'error'].includes(this.asked.status())),
+  );
 
   canBook = (service: Product) =>
     !!this.offer()?.services.some((each) =>

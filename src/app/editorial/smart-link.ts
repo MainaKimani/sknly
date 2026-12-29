@@ -18,7 +18,7 @@ import { Shop } from '../shared/shop';
 export class SmartLink {
   private shop = inject(Shop);
   readonly link = input.required<Link>();
-  readonly look = input<'link' | 'button'>('link');
+  readonly look = input<'link' | 'link onward' | 'button' | 'button plain'>('link');
   private to = computed(() => this.shop.resolve(this.link()));
   protected path = computed(() => {
     const to = this.to();

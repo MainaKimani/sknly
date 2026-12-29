@@ -1,6 +1,7 @@
 import { httpResource } from '@angular/common/http';
-import { computed, Injectable } from '@angular/core';
-import { shillings } from './catalogue';
+import { Location } from '@angular/common';
+import { computed, DOCUMENT, inject, Injectable } from '@angular/core';
+import { linkTo, shillings } from './catalogue';
 import { Link } from './content';
 
 export interface ShopDetails {
@@ -20,6 +21,9 @@ export interface ShopDetails {
 /** The business's contacts and how it delivers, from Blendy. */
 @Injectable({ providedIn: 'root' })
 export class Shop {
+  private document = inject(DOCUMENT);
+  private location = inject(Location);
+
   private asked = httpResource<ShopDetails>(() => '/api/organization/shop/');
   readonly details = computed(() => {
     if (!this.asked.hasValue()) return null;
@@ -46,6 +50,12 @@ export class Shop {
   whatsApp(message: string): string | null {
     const digits = this.details()?.contact_phone?.replace(/\D/g, '').replace(/^0/, '254');
     return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
+  }
+
+  /** The whole address of a product's page, for messages. */
+  addressOf(product: { id: string; name: string }): string {
+    const path = this.location.prepareExternalUrl(linkTo(product).join('/'));
+    return this.document.location.origin + path;
   }
 
   /** Where a link goes: a path in the store, or an address elsewhere. */

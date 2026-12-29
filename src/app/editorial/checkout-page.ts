@@ -61,7 +61,7 @@ import { Shop } from '../shared/shop';
                       aria-describedby="zone-help"
                       (change)="zone.set($any($event.target).value)"
                     >
-                      <option value="" [selected]="!zone()">Choose your area</option>
+                      <option value="" hidden [selected]="!zone()">Choose your area</option>
                       @for (each of details.delivery_zones; track each.id) {
                         <option [value]="each.id" [selected]="each.id === zone()">
                           {{ each.name }}, {{ fee(each.fee) }}
@@ -212,7 +212,7 @@ import { Shop } from '../shared/shop';
     }
     legend {
       margin-bottom: 1rem;
-      font: 400 1.5rem/1.2 var(--font-display);
+      font: 400 1.75rem/1.2 var(--font-display);
     }
     .summary {
       align-self: start;
@@ -220,7 +220,7 @@ import { Shop } from '../shared/shop';
       background: var(--well);
     }
     .summary h2 {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
     }
     .summary ul {
       margin-block: 1rem 1.25rem;

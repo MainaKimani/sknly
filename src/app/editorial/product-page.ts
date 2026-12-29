@@ -66,11 +66,16 @@ import { ProductCard } from './product-card';
         </div>
 
         <div class="facts">
-          @if (product.category; as category) {
-            <a class="link unlined soft" [routerLink]="['/shop', slug(category.name)]">{{
-              category.name
-            }}</a>
-          }
+          <p class="kind">
+            @if (product.category; as category) {
+              <a class="unlined" [routerLink]="['/shop', slug(category.name)]">{{
+                category.name
+              }}</a>
+            }
+            @if (sku(); as sku) {
+              <span aria-hidden="true">·</span> {{ sku }}
+            }
+          </p>
           <h1>{{ product.name }}</h1>
           <p class="price">{{ price() }}</p>
 
@@ -107,13 +112,20 @@ import { ProductCard } from './product-card';
               }
             </p>
             <div class="buy">
-              <button type="button" class="button" (click)="add()">Add to bag</button>
+              <button type="button" class="button" (click)="add()">
+                Add to bag<span>, {{ price() }}</span>
+              </button>
             </div>
           }
           @if (ask(); as ask) {
-            <a class="link" [href]="ask" target="_blank" rel="noopener">Ask about it on WhatsApp</a>
+            <a class="button plain ask" [href]="ask" target="_blank" rel="noopener"
+              >Ask about it on WhatsApp</a
+            >
           }
 
+          @if (product.description || product.measured) {
+            <h2>About it</h2>
+          }
           @if (product.description) {
             <p class="about">{{ product.description }}</p>
           }
@@ -185,7 +197,7 @@ import { ProductCard } from './product-card';
     }
     figure img {
       width: auto;
-      height: min(54svh, 36rem);
+      height: min(46svh, 36rem);
       transform: scale(var(--photo-zoom));
     }
     /* One shape for all, so that nothing moves from one photo to the next. */
@@ -224,7 +236,7 @@ import { ProductCard } from './product-card';
       border-color: var(--line);
     }
     .thumbnails [aria-current] {
-      border-color: var(--primary);
+      border-color: var(--accent);
     }
     .thumbnails button:focus-visible {
       outline-offset: -4px;
@@ -249,9 +261,29 @@ import { ProductCard } from './product-card';
       font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
       text-wrap: pretty;
     }
+    .kind {
+      display: flex;
+      gap: 0.5rem;
+      color: var(--ink-soft);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
     .price {
-      font-size: 1.125rem;
+      width: 100%;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.25rem;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
+    }
+    .facts h2 {
+      margin-top: 1.5rem;
+      font: 600 0.8125rem/1.6 var(--font-text);
+      letter-spacing: 0.02em;
+    }
+    .ask {
+      width: 100%;
+      border-color: var(--line);
     }
     fieldset {
       display: flex;
@@ -262,7 +294,6 @@ import { ProductCard } from './product-card';
     legend {
       margin-bottom: 0.5rem;
       color: var(--ink-soft);
-      font-size: 0.9375rem;
     }
     label {
       position: relative;
@@ -294,7 +325,7 @@ import { ProductCard } from './product-card';
       color: var(--on-primary);
     }
     label input:focus-visible + span {
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
     .gone > span,
@@ -313,7 +344,7 @@ import { ProductCard } from './product-card';
     }
     .state {
       min-height: 1.6em;
-      color: var(--primary);
+      color: var(--accent);
       font-weight: 500;
     }
     /* Within reach of the thumb for as long as the product is on the screen. */
@@ -331,7 +362,6 @@ import { ProductCard } from './product-card';
     }
     .about {
       max-width: 34rem;
-      margin-top: 1rem;
     }
     details {
       width: 100%;
@@ -383,7 +413,7 @@ import { ProductCard } from './product-card';
     @media (min-width: 56rem) {
       article {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        width: min(100% - 2 * var(--edge), 76rem);
+        width: min(100% - 2 * var(--edge), 80rem);
         margin-inline: auto;
         padding-top: 2rem;
       }
@@ -450,11 +480,15 @@ export class ProductPage {
     const price = this.variation()?.price;
     return price != null ? shillings(price) : priceText(this.product()!);
   });
+  /** Known once it is clear which one they want. */
+  protected sku = computed(() => this.variation()?.sku);
   protected ask = computed(() => {
     const [product, variation] = [this.product()!, this.variation()];
     const options = variation?.options.map(({ value }) => value).join(', ');
     const what = [product.name, options, variation?.sku].filter(Boolean).join(', ');
-    return this.shop.whatsApp(`Hello, I would like to ask about this: ${what}.`);
+    return this.shop.whatsApp(
+      `Hello, I would like to ask about this: ${what}\n${this.shop.addressOf(product)}`,
+    );
   });
 
   private more = httpResource<Page<Product>>(() => {

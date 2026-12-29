@@ -31,13 +31,13 @@ describe('home hero', () => {
     await page.answerWhere('search', 'H-1', pageOf());
     expect(page.find('h1').textContent).toBe('Soap and more');
     expect(page.find('app-hero a').getAttribute('href')).toBe('/shop/soap');
-    expect(page.find('.slide img')).toBe(page.find('.slide:last-child img'));
+    expect(page.find('.slide img')).toBe(page.find('.slide + .slide img'));
   });
 
   it('shows a picture of its own, and has a button for each slide', async () => {
     const page = await openPage('/');
     await page.answerWhere('search', 'H-1', pageOf(product({ images: [photo] })));
-    expect(page.find('.slide:last-child img').getAttribute('src')).toBe('/salon.jpg');
+    expect(page.find('.slide + .slide img').getAttribute('src')).toBe('/salon.jpg');
     expect(page.find('[aria-label="Slide 2: Our salon"]')).toBeTruthy();
   });
 });
@@ -56,7 +56,7 @@ describe('home services', () => {
         }),
       ),
     );
-    expect(page.text()).toContain('60 minutes, KSh 1,000');
+    expect(page.text()).toContain('60 minutes');
     expect(decodeURIComponent(page.find<HTMLAnchorElement>('app-services a').href)).toContain(
       'Hello Duka, I would like to book: Facial.',
     );
@@ -71,11 +71,15 @@ describe('home categories', () => {
       pageOf({ id: 'c0', name: 'Shoes' }, { id: 'c1', name: 'Skincare' }),
     );
     const { params } = await page.answerWhere(
-      'category',
-      'c1',
+      'search',
+      'SKN-1',
       pageOf(product({ images: [photo] })),
     );
     expect(params.get('search')).toBe('SKN-1');
+    await page.answerWhere('category', 'c1', { ...pageOf(), total_items: 12 });
+    expect(page.find('app-categories a').textContent).toContain('12 pieces');
+    expect(page.find('app-categories h2').textContent).toBe('Our categories');
+    expect(page.find('app-categories em').textContent).toBe('categories');
     expect(page.find('app-categories a').getAttribute('href')).toBe('/shop/skincare');
     expect(page.text()).not.toContain('Shoes');
   });
@@ -88,6 +92,10 @@ describe('a page of the content file', () => {
     expect(page.find('h1').textContent).toBe('Our care');
     expect(page.text()).toContain('Any day.');
     expect(document.title).toBe('Care | Duka');
+  });
+
+  it('takes its main heading from whatever section comes first', async () => {
+    expect((await openPage('/about')).find('h1').textContent).toBe('Who we are');
   });
 
   it('is missing if the content file does not have it', async () => {
@@ -105,6 +113,29 @@ describe('listing', () => {
     });
     expect(page.text()).toContain('Tea Toner');
     expect(page.text()).toContain('1 item');
+  });
+
+  it('has the banner of its address, and links to the other parts of the shop', async () => {
+    const page = await openPage('/shop/skincare');
+    await page.answer(CATEGORIES, pageOf({ id: 'c1', name: 'Skincare' }));
+    expect(page.text()).toContain('For every skin.');
+    expect(page.find('header img').getAttribute('src')).toBe('/campaign/skin.jpg');
+    expect(page.find('header [aria-current]').textContent).toBe('Skincare');
+    expect(page.find('header nav').querySelectorAll('a')).toHaveLength(2);
+    TestBed.resetTestingModule();
+    const searched = await openPage('/shop?q=soap');
+    expect(searched.find('header [aria-current]')).toBeNull();
+    expect(searched.find('h1').textContent).toBe('Results for “soap”');
+  });
+
+  it('can be narrowed to a price, but not to one that is made up', async () => {
+    const page = await openPage('/shop?price=5000-15000');
+    const { params } = await page.answer(PRODUCTS, pageOf());
+    expect([params.get('min_price'), params.get('max_price')]).toEqual(['5000', '15000']);
+    expect(page.text()).toContain('Nothing here at that price.');
+    TestBed.resetTestingModule();
+    const wrong = await openPage('/shop?price=x-1');
+    expect((await wrong.answer(PRODUCTS, pageOf())).params.has('min_price')).toBe(false);
   });
 
   it('goes back to the first page for another size', async () => {
@@ -139,6 +170,66 @@ describe('listing', () => {
   });
 });
 
+describe('quick add', () => {
+  const listed = async (more: object) => {
+    const page = await openPage('/shop');
+    await page.answer(PRODUCTS, pageOf(product(more)));
+    page.find('.add')?.click();
+    await page.settle();
+    return page;
+  };
+  const inBag = () =>
+    TestBed.inject(Bag)
+      .lines()
+      .map(({ variation }) => variation);
+
+  it('puts something with nothing to choose straight in the bag', async () => {
+    await listed({});
+    expect(inBag()).toEqual(['only']);
+  });
+
+  it('asks which one, of those that are left', async () => {
+    const page = await listed({
+      available_options: SIZES,
+      variations: [
+        ...[variation('s', { Size: 'S' }), variation('m', { Size: 'M' })],
+        variation('l', { Size: 'L' }, { in_stock: false }),
+      ],
+    });
+    expect(inBag()).toEqual([]);
+    expect(page.find('.choices').textContent!.replace(/\s/g, '')).toBe('SM');
+    await page.press('M');
+    expect(inBag()).toEqual(['m']);
+  });
+
+  it('is not there for what is sold out', async () => {
+    const page = await listed({ variations: [variation('x', {}, { in_stock: false })] });
+    expect(page.find('.add')).toBeNull();
+    expect(page.text()).toContain('Sold out');
+  });
+});
+
+describe('the guide', () => {
+  it('shows what is left of the collection they answered with, and adds it all', async () => {
+    const page = await openPage('/guide');
+    page.find('.answers button').click();
+    await page.settle();
+    const gone = [variation('x', {}, { in_stock: false })];
+    const { params } = await page.answer(
+      PRODUCTS,
+      pageOf(
+        product({ id: 'p0', name: 'Gone', variations: gone }),
+        product({ id: 'p1', variations: [variation('a')] }),
+        product({ id: 'p2', variations: [variation('b')] }),
+      ),
+    );
+    expect(params.get('tag')).toBe('concern-acne');
+    expect(page.text()).not.toContain('Gone');
+    await page.press('Add all to bag, KSh 2,000');
+    expect(TestBed.inject(Bag).count()).toBe(2);
+  });
+});
+
 describe('product', () => {
   const sized = product({
     images: [photo],
@@ -149,11 +240,11 @@ describe('product', () => {
   it('is put in the bag once a size is chosen', async () => {
     const page = await openPage('/products/p1/tea-toner');
     await page.answer(PRODUCTS + 'p1/', sized);
-    await page.press('Add to bag');
+    await page.press('Add to bag, KSh 1,000');
     expect(page.text()).toContain('Choose a size first.');
     page.find('input').click();
     await page.settle();
-    await page.press('Add to bag');
+    await page.press('Add to bag, KSh 1,000');
     expect(TestBed.inject(Bag).justAdded()?.variation).toBe('s');
     expect(TestBed.inject(Bag).lines()).toEqual([
       {
@@ -197,8 +288,11 @@ describe('product', () => {
     await page.answer('/api/organization/shop/', shop);
     expect(page.text()).toContain('Sold out');
     expect(page.text()).not.toContain('Add to bag');
-    const link = page.find<HTMLAnchorElement>('a[href^="https://wa.me/254712345678"]');
-    expect(decodeURIComponent(link.href)).toContain('Tea Toner');
+    const link = page.find<HTMLAnchorElement>('.ask');
+    expect(link.href).toContain('https://wa.me/254712345678');
+    const message = decodeURIComponent(link.href);
+    expect(message).toContain('Tea Toner');
+    expect(message).toMatch(/\nhttps?:\/\/[^/]+\/products\/p1\/tea-toner$/);
   });
 
   it('that is gone says so', async () => {

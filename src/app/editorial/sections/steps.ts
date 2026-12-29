@@ -6,6 +6,9 @@ import { SectionOf } from '../../shared/content';
   selector: 'app-steps',
   template: `
     <section class="section wrap" aria-labelledby="steps">
+      @if (section().brow; as brow) {
+        <p class="brow">{{ brow }}</p>
+      }
       <h2 id="steps">{{ section().heading }}</h2>
       <ol>
         @for (step of section().steps; track $index) {
@@ -21,13 +24,16 @@ import { SectionOf } from '../../shared/content';
     </section>
   `,
   styles: `
-    section {
-      text-align: center;
+    .brow {
+      margin-bottom: 0.75rem;
     }
     ol {
       display: grid;
-      gap: 2.5rem clamp(2rem, 5vw, 5rem);
-      margin-block: clamp(2rem, 4vw, 3.5rem);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 2.5rem;
+      margin-block: clamp(1.75rem, 3vw, 2.5rem) 2.5rem;
+      padding-top: clamp(1.75rem, 3vw, 2.5rem);
+      border-top: 1px solid var(--line);
       list-style: none;
       counter-reset: step;
     }
@@ -35,24 +41,19 @@ import { SectionOf } from '../../shared/content';
       counter-increment: step;
     }
     li::before {
-      content: counter(step);
+      content: counter(step, decimal-leading-zero);
       display: block;
       margin-bottom: 0.75rem;
-      color: var(--primary);
-      font: 400 3.5rem/1 var(--font-display);
+      color: var(--rose);
+      font: italic 400 2rem/1 var(--font-display);
+      font-variant-numeric: lining-nums;
     }
     h3 {
       margin-bottom: 0.5rem;
-      font: 400 1.5rem/1.2 var(--font-display);
+      font: 400 1.75rem/1.2 var(--font-display);
     }
     li p {
-      max-width: 22rem;
-      margin-inline: auto;
-    }
-    @media (min-width: 48rem) {
-      ol {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      max-width: 24rem;
     }
   `,
 })

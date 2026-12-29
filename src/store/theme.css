@@ -1,20 +1,36 @@
 /* SKNLY's look. The template only uses these names, so another business is another file. */
-@import '@fontsource/marcellus/latin-400.css';
-@import '@fontsource-variable/hanken-grotesk/index.css';
+@import '@fontsource-variable/cormorant-garamond/index.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/plus-jakarta-sans/index.css';
 
 :root {
-  --font-display: 'Marcellus', 'Optima', serif;
-  --font-text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-text: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
 
-  --paper: #ffffff;
-  --well: #fbf1f5; /* behind photos */
-  --tint: #fde3ee; /* soft pink, for whole sections */
-  --ink: #350a1e; /* wine */
-  --ink-soft: #7a5464;
-  --line: #ecd3de;
-  --primary: #dc2279; /* buttons, and whatever wants noticing */
-  --on-primary: #ffffff;
+  --paper: #fdf9fa;
+  --well: #f7ebee; /* behind photos */
+  --tint: #f7ebee; /* blush, for whole sections */
+  --ink: #1d0e14; /* the darkest bordeaux */
+  --ink-soft: #6f545e;
+  --line: #e6d3d9;
+  --primary: #1d0e14; /* buttons */
+  --on-primary: #fdf9fa;
+  --accent: #8e314a; /* rose, for whatever wants noticing */
+  --rose: #b8536e; /* lighter, for lines and numerals */
 
   /* Crops the white corners of the Instagram pictures. Make it 1 once SKNLY sends the originals. */
   --photo-zoom: 1.06;
+}
+
+/* The same names, for the dark parts of a page. */
+.dark {
+  --paper: #1d0e14;
+  --well: #2e1720;
+  --tint: #2e1720;
+  --ink: #fdf9fa;
+  --ink-soft: #d5c3ca;
+  --line: #4a3039;
+  --primary: #fdf9fa;
+  --on-primary: #1d0e14;
+  --accent: #e8c5d0;
 }

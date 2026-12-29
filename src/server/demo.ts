@@ -91,9 +91,13 @@ function find(query: Query): Product[] {
           .includes(word),
       ),
   );
-  if (query['ordering'] === 'price') found.sort((a, b) => price(a) - price(b));
-  if (query['ordering'] === '-price') found.sort((a, b) => price(b) - price(a));
-  return found;
+  const [least, most] = [Number(query['min_price']) || 0, Number(query['max_price']) || Infinity];
+  const affordable = found.filter(({ variations }) =>
+    variations.some((each) => each.price >= least && each.price <= most),
+  );
+  if (query['ordering'] === 'price') affordable.sort((a, b) => price(a) - price(b));
+  if (query['ordering'] === '-price') affordable.sort((a, b) => price(b) - price(a));
+  return affordable;
 }
 
 demo.get('/organization/shop/', (_, res) => void res.json(shop));

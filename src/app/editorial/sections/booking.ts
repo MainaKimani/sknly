@@ -1,6 +1,5 @@
 import { HttpClient, HttpErrorResponse, httpResource } from '@angular/common/http';
 import {
-  afterNextRender,
   afterRenderEffect,
   Component,
   computed,
@@ -17,16 +16,19 @@ import { firstValueFrom } from 'rxjs';
 import {
   Bookings,
   clock,
+  dateAndMonth,
+  dateOf,
   daysAfter,
   longDay,
   OfferedService,
-  shortDay,
   today,
+  weekday,
 } from '../../shared/bookings';
 import { shillings } from '../../shared/catalogue';
 import { CONTENT, SectionOf } from '../../shared/content';
 import { Attempt, Problems, problemsIn } from '../../shared/sending';
 import { Shop } from '../../shared/shop';
+import { SmartLink } from '../smart-link';
 
 /** Days shown at once. */
 const DAYS = 14;
@@ -35,73 +37,118 @@ const MOST = 10;
 
 /**
  * Books straight into the diary in Blendy, which says what is free and has the last
- * word. If customers cannot book by themselves, it sends them to WhatsApp.
+ * word. It all happens in one window, opened by any link that ends in "#book". If
+ * customers cannot book by themselves, it sends them to WhatsApp.
  */
 @Component({
   selector: 'app-booking',
+  imports: [SmartLink],
   template: `
-    <section id="book" class="section wrap" aria-labelledby="booking">
-      @if (done(); as made) {
-        <div class="done" role="status">
-          <h2 id="booking" tabindex="-1" #result>
-            {{ made.asked ? 'Your request was sent' : 'You are booked' }}
-          </h2>
-          <p class="lead">{{ made.what }}<br />{{ made.when }}</p>
-          <p>
-            @if (made.asked) {
-              We will answer by email to {{ made.email }}. The time is kept for you until then.
-            } @else {
-              The details are on their way to {{ made.email }}, with a link to move or cancel.
-            }
-          </p>
-          <button type="button" class="button plain" (click)="done.set(null)">Book another</button>
+    <section class="section wrap" aria-labelledby="booking">
+      <div class="box">
+        <div>
+          @if (section().brow; as brow) {
+            <p class="brow">{{ brow }}</p>
+          }
+          <h2 id="booking">{{ section().heading }}</h2>
+          <p class="soft">{{ section().text }}</p>
         </div>
-      } @else {
-        <h2 id="booking">{{ section().heading }}</h2>
-        <p class="soft">{{ section().text }}</p>
-        @if (services().length) {
-          <form (submit)="book($event)">
-            @if (branches().length > 1) {
-              <div class="field">
-                <label for="branch">Which branch?</label>
-                <select id="branch" (change)="branch.set($any($event.target).value)">
-                  @for (each of branches(); track each.id) {
-                    <option [value]="each.id" [selected]="each.id === branch()">
-                      {{ each.name }}
-                    </option>
-                  }
-                </select>
-              </div>
-            }
-            @if (services().length > 1) {
-              <fieldset>
-                <legend>What would you like?</legend>
-                <div class="choices">
-                  @for (each of services(); track each.variation) {
-                    <label>
-                      <input
-                        type="checkbox"
-                        [checked]="ticked().includes(each.variation)"
-                        [disabled]="chosen().length >= most && !ticked().includes(each.variation)"
-                        (change)="toggle(each.variation)"
-                      />
-                      <span>
-                        {{ each.name }}
-                        <small>{{ facts([each]) }}</small>
-                      </span>
-                    </label>
-                  }
-                </div>
-              </fieldset>
-            }
-            @if (problems()['services']; as problem) {
-              <p class="problem" role="alert">{{ problem }}</p>
-            }
+        <div class="links">
+          @if (services().length) {
+            <button type="button" class="button open" (click)="open()">See free times</button>
+          } @else if (whatsApp(); as url) {
+            <a class="button" target="_blank" rel="noopener" [href]="url">Book on WhatsApp</a>
+          }
+          @if (section().more; as more) {
+            <app-smart-link look="button plain" [link]="more" />
+          }
+        </div>
+      </div>
+    </section>
 
-            @if (chosen().length) {
-              @if (people().length) {
+    <dialog
+      #panel
+      class="panel window"
+      aria-labelledby="visit-heading"
+      (click)="leave($event)"
+      (close)="closed()"
+    >
+      @if (wasOpened()) {
+        <button type="button" class="close" aria-label="Close" (click)="panel.close()">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </button>
+        @if (done(); as made) {
+          <div class="done" role="status">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M7.5 12.5l3 3 6-7" />
+            </svg>
+            <h2 id="visit-heading" tabindex="-1" #result>
+              {{ made.asked ? 'Your request was sent' : 'You are booked' }}
+            </h2>
+            <dl>
+              <dt>Service</dt>
+              <dd>{{ made.what }}</dd>
+              <dt>When</dt>
+              <dd>{{ made.when }}</dd>
+              @if (place(); as place) {
+                <dt>Where</dt>
+                <dd>{{ place }}</dd>
+              }
+            </dl>
+            <p class="soft">
+              @if (made.asked) {
+                We will answer by email to {{ made.email }}. The time is kept for you until then.
+              } @else {
+                The details are on their way to {{ made.email }}, with a link to view your booking
+                details.
+              }
+            </p>
+            <button type="button" class="button" (click)="panel.close()">Done</button>
+          </div>
+        } @else if (services().length) {
+          <form (submit)="book($event)">
+            <div class="when">
+              <h2 id="visit-heading">Book your visit</h2>
+              @if (branches().length > 1) {
                 <div class="field">
-                  <label for="person">Who would you like?</label>
+                  <label for="branch">Branch</label>
+                  <select id="branch" (change)="branch.set($any($event.target).value)">
+                    @for (each of branches(); track each.id) {
+                      <option [value]="each.id" [selected]="each.id === branch()">
+                        {{ each.name }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              }
+              @if (services().length > 1) {
+                <fieldset>
+                  <legend>What would you like?</legend>
+                  <div class="services">
+                    @for (each of services(); track each.variation) {
+                      <label>
+                        <input
+                          type="checkbox"
+                          [checked]="ticked().includes(each.variation)"
+                          [disabled]="chosen().length >= most && !ticked().includes(each.variation)"
+                          (change)="toggle(each.variation)"
+                        />
+                        <span>{{ each.name }}</span>
+                        <small>{{ facts([each]) }}</small>
+                      </label>
+                    }
+                  </div>
+                </fieldset>
+              }
+              @if (problems()['services']; as problem) {
+                <p class="problem" role="alert">{{ problem }}</p>
+              }
+              @if (chosen().length && (people().length > 1 || (mustPick() && people().length))) {
+                <div class="field">
+                  <label for="person">With</label>
                   <select id="person" (change)="person.set($any($event.target).value)">
                     <option value="" [selected]="!person()">
                       {{ mustPick() ? 'Choose somebody' : 'Anybody who is free' }}
@@ -114,47 +161,76 @@ const MOST = 10;
                   </select>
                 </div>
               }
-              @if (free.error()) {
-                <p class="problem" role="alert">The free times could not be loaded.</p>
-                <button type="button" class="button plain" (click)="free.reload()">
-                  Try again
-                </button>
+
+              @if (!chosen().length) {
+                <p class="soft">Choose a treatment to see the free times.</p>
+              } @else if (free.error()) {
+                <div>
+                  <p class="problem" role="alert">The free times could not be loaded.</p>
+                  <button type="button" class="button plain" (click)="free.reload()">
+                    Try again
+                  </button>
+                </div>
               } @else if (free.hasValue()) {
                 <fieldset>
-                  <legend>Which day?</legend>
+                  <legend>Day</legend>
+                  <div class="span">
+                    <button
+                      type="button"
+                      aria-label="Earlier days"
+                      [disabled]="from() <= start()"
+                      (click)="look(-1)"
+                    >
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 5l-7 7 7 7" />
+                      </svg>
+                    </button>
+                    <span aria-live="polite"
+                      >{{ dateAndMonth(from()) }} to {{ dateAndMonth(until()) }}</span
+                    >
+                    <button
+                      type="button"
+                      aria-label="Later days"
+                      [disabled]="until() >= lastDay()"
+                      (click)="look(1)"
+                    >
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
                   <div class="choices days">
-                    @for (each of days(); track each.day) {
+                    @for (each of free.value(); track each.day) {
                       <label>
                         <input
                           type="radio"
                           name="day"
+                          [attr.aria-label]="longDay(each.day)"
                           [checked]="each.day === day()"
+                          [disabled]="!each.times.length"
                           (change)="day.set(each.day)"
                         />
-                        <span>{{ shortDay(each.day) }}</span>
+                        <span
+                          ><small>{{ weekday(each.day) }}</small
+                          >{{ dateOf(each.day) }}</span
+                        >
                       </label>
-                    } @empty {
-                      <p>Nothing is free from {{ longDay(from()) }} to {{ longDay(until()) }}.</p>
                     }
                   </div>
-                  <div class="more">
-                    @if (from() > start()) {
-                      <button type="button" class="link" (click)="look(-1)">Earlier days</button>
-                    }
-                    @if (until() < lastDay()) {
-                      <button type="button" class="link" (click)="look(1)">Later days</button>
-                    }
-                  </div>
+                  @if (!days().length) {
+                    <p class="none">Nothing is free on these days. Try later ones.</p>
+                  }
                 </fieldset>
                 @if (times().length) {
                   <fieldset>
-                    <legend>What time?</legend>
+                    <legend>Time on {{ longDay(day()) }}</legend>
                     <div class="choices times">
                       @for (each of times(); track each) {
                         <label>
                           <input
                             type="radio"
                             name="time"
+                            required
                             [checked]="each === time()"
                             (change)="time.set(each)"
                           />
@@ -170,10 +246,10 @@ const MOST = 10;
               @if (problems()['starts_at']; as problem) {
                 <p class="problem" role="alert">{{ problem }}</p>
               }
-            }
+            </div>
 
-            @if (time()) {
-              <fieldset class="details">
+            <div class="who">
+              <fieldset>
                 <legend>Your details</legend>
                 @for (each of fields; track each.name) {
                   <div class="field">
@@ -194,122 +270,291 @@ const MOST = 10;
                 }
               </fieldset>
               <div class="end">
-                <p class="lead">{{ names() }}<br />{{ longDay(time()) }} at {{ clock(time()) }}</p>
-                <p class="soft">{{ facts(chosen()) }}</p>
+                @if (chosen().length) {
+                  <div class="chosen" aria-live="polite">
+                    <p>
+                      <strong>{{ names() }}</strong>
+                      <span>{{
+                        time() ? longDay(time()) + ' at ' + clock(time()) : 'Choose a time'
+                      }}</span>
+                    </p>
+                    <p>{{ facts(chosen()) }}</p>
+                  </div>
+                }
                 @if (problems()['detail']; as problem) {
                   <p class="problem" role="alert">{{ problem }}</p>
                 }
-                <button type="submit" class="button" [disabled]="sending()">
+                <button type="submit" class="button" [disabled]="sending() || !time()">
                   {{ sending() ? 'Sending…' : needsApproval() ? 'Ask for this time' : 'Book' }}
                 </button>
               </div>
-            }
+              @if (whatsApp(); as url) {
+                <p class="other">
+                  Rather talk to us?
+                  <a target="_blank" rel="noopener" [href]="url">Book on WhatsApp</a>
+                </p>
+              }
+            </div>
           </form>
         }
-        @if (whatsApp(); as url) {
-          <p class="other">
-            @if (services().length) {
-              Rather talk to us?
-            }
-            <a
-              [class]="services().length ? 'link' : 'button'"
-              target="_blank"
-              rel="noopener"
-              [href]="url"
-            >
-              Book on WhatsApp
-            </a>
-          </p>
-        }
       }
-    </section>
+    </dialog>
   `,
   styles: `
-    section {
-      max-width: 50rem;
-      text-align: center;
+    .box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: clamp(2rem, 4.5vw, 3.5rem);
+      border: 1px solid var(--line);
+      background: var(--tint);
     }
-    h2:focus {
+    .box > div:first-child {
+      flex: 1 1 22rem;
+      max-width: 40rem;
+    }
+    .box h2 {
+      margin-block: 0.5rem 0.625rem;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .window {
+      --from: translateY(1.5rem);
+      width: min(62rem, 100vw - 2rem);
+      max-height: calc(100dvh - 2rem);
+      margin: auto;
+      padding: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .window h2 {
+      font-size: 2.125rem;
+    }
+    .window h2:focus {
       outline: none;
     }
-    h2 + p {
-      margin-top: 0.75rem;
+    .window .close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.75rem;
+      z-index: 2;
+      height: 2.75rem;
+      margin: 0;
     }
-    form {
+    .when,
+    .who {
       display: grid;
-      gap: 2.5rem;
-      margin-top: 2.5rem;
+      align-content: start;
+      gap: 1.5rem;
+      min-width: 0;
+      padding: 1.75rem var(--edge);
+    }
+    .who {
+      background: var(--tint);
+    }
+    fieldset {
+      position: relative;
+      min-width: 0;
     }
     legend,
     .field > label {
-      margin: 0 auto 1rem;
-      font: 400 1.5rem/1.2 var(--font-display);
+      margin-bottom: 0.625rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
     }
-    .choices {
-      justify-content: center;
-    }
-    .days,
-    .times {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
-    }
-    .days p {
-      grid-column: 1 / -1;
-    }
-    .days span,
-    .times span {
-      padding-inline: 0.25rem;
-    }
-    @media (max-width: 40rem) {
-      .choices:not(.days, .times) label {
-        width: 100%;
-      }
-    }
-    .more {
+    .services label {
       display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin-top: 0.75rem;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition:
+        background 0.2s,
+        border-color 0.2s;
     }
-    .more button {
+    .services label + label {
+      margin-top: -1px;
+    }
+    .services label:hover {
+      background: var(--tint);
+    }
+    .services label:has(:checked) {
+      position: relative;
+      border-color: var(--primary);
+      background: var(--tint);
+    }
+    .services input {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin: 0;
+      accent-color: var(--primary);
+    }
+    .services small {
+      margin-left: auto;
+      color: var(--ink-soft);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .span {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+    .span button {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
       padding: 0;
       border: 0;
       background: none;
-      text-decoration: underline;
     }
-    .field > select {
-      max-width: 26rem;
+    .span button:disabled {
+      opacity: 0.25;
+      cursor: default;
     }
-    .details {
-      width: min(100%, 26rem);
-      margin-inline: auto;
-      text-align: left;
+    .span .icon {
+      width: 1.125rem;
+      height: 1.125rem;
     }
-    .details .field + .field {
-      margin-top: 1.25rem;
+    /* A week to a line. */
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.375rem;
     }
-    .details .field > label {
-      margin: 0 0 0.375rem;
-      font: 500 1rem/1.4 var(--font-text);
+    .days span {
+      min-height: 3.5rem;
+      padding: 0.25rem;
+      font-size: 1.0625rem;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .days small {
+      font-size: 0.75rem;
+    }
+    .days input:disabled {
+      cursor: default;
+    }
+    .days input:disabled + span {
+      border-color: transparent;
+      opacity: 0.4;
+    }
+    .times {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+      gap: 0.375rem;
+    }
+    .times span {
+      min-height: 2.75rem;
+      padding: 0.25rem;
+      font-size: 0.875rem;
+    }
+    .none {
+      margin-top: 0.75rem;
+    }
+    .who .field + .field {
+      margin-top: 1rem;
+    }
+    .who .field > label {
+      margin-bottom: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .field > :is(input, select) {
+      min-height: 3rem;
     }
     .end {
       display: grid;
-      justify-items: center;
       gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+    .chosen {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .chosen strong,
+    .chosen span {
+      display: block;
+    }
+    .chosen strong {
+      font-size: 1rem;
     }
     .end .button {
-      width: min(100%, 26rem);
+      width: 100%;
+    }
+    .end .button:disabled {
+      opacity: 0.45;
+      cursor: default;
     }
     .other {
-      margin-top: 2rem;
-    }
-    .other .link {
-      margin-left: 0.25rem;
+      font-size: 0.875rem;
     }
     .done {
       display: grid;
-      justify-items: center;
+      justify-items: start;
       gap: 1.25rem;
+      max-width: 38rem;
+      margin-inline: auto;
+      padding: 3.5rem var(--edge);
+    }
+    .done .icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      color: var(--accent);
+      stroke-width: 1;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.625rem 2rem;
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      background: var(--tint);
+    }
+    dt {
+      color: var(--ink-soft);
+    }
+    dd {
+      font-weight: 500;
+      text-align: right;
+    }
+    @media (max-width: 55.99rem) {
+      .window {
+        width: 100vw;
+        height: 100dvh;
+        max-height: none;
+      }
+    }
+    @media (min-width: 56rem) {
+      form {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      }
+      .when,
+      .who {
+        padding: 2.5rem;
+      }
+      .who {
+        padding-top: 3.5rem;
+      }
     }
   `,
 })
@@ -324,7 +569,9 @@ export class Booking {
   protected most = MOST;
   protected clock = clock;
   protected longDay = longDay;
-  protected shortDay = shortDay;
+  protected dateAndMonth = dateAndMonth;
+  protected dateOf = dateOf;
+  protected weekday = weekday;
   protected fields = [
     { name: 'customer_name', label: 'Name', type: 'text', fill: 'name', help: '' },
     {
@@ -333,12 +580,14 @@ export class Booking {
     },
     {
       ...{ name: 'customer_email', label: 'Email', type: 'email', fill: 'email' },
-      help: 'For the details, a reminder, and a link to move or cancel.',
+      help: 'For a reminder, and a link to view your booking details.',
     },
   ];
 
-  /** Free times are asked for by the browser, as they are old by the time a page arrives. */
-  private isLive = signal(false);
+  /** Stays there when it is closed, so that nothing typed is lost. */
+  protected wasOpened = signal(false);
+  private isOpen = signal(false);
+  private panel = viewChild.required<ElementRef<HTMLDialogElement>>('panel');
 
   private offered = computed(() => {
     const here = new Set(
@@ -391,7 +640,7 @@ export class Booking {
   });
   protected free = httpResource<{ day: string; times: string[] }[]>(() => {
     const services = this.chosen().map(({ variation }) => variation);
-    if (!this.isLive() || !services.length) return undefined;
+    if (!this.isOpen() || !services.length) return undefined;
     if (this.mustPick() && this.people().length && !this.person()) return undefined;
     return {
       url: this.bookings.address() + 'free-times/',
@@ -416,6 +665,11 @@ export class Booking {
   protected times = computed(() => this.days().find(({ day }) => day === this.day())?.times ?? []);
   protected time = linkedSignal<string[], string>({ source: this.times, computation: () => '' });
 
+  protected place = computed(
+    () =>
+      this.branches().find(({ id }) => id === this.branch())?.address ||
+      this.shop.details()?.address,
+  );
   protected names = computed(() =>
     this.chosen()
       .map(({ name }) => name)
@@ -436,19 +690,23 @@ export class Booking {
   private attempt = new Attempt();
 
   constructor() {
-    afterNextRender(() => this.isLive.set(true));
-    // A "Book" button was pressed, here or on another page. Once for each press, as
+    // A link to book was pressed, here or on another page. Once for each press, as
     // the services may be loaded again meanwhile.
     let handled: unknown;
     afterRenderEffect(() => {
       const arrived = this.router.lastSuccessfulNavigation();
-      const wanted = arrived?.finalUrl?.queryParams['service'];
-      if (arrived === handled || !this.services().some((each) => each.variation === wanted)) return;
+      const url = arrived?.finalUrl;
+      if (arrived === handled || url?.fragment !== 'book') return;
+      const services = this.services();
+      if (!services.length && !this.bookings.isOff()) return;
       handled = arrived;
       untracked(() => {
-        this.done.set(null);
-        this.ticked.set([wanted]);
-        this.element.scrollIntoView();
+        const wanted = url.queryParams['service'];
+        if (services.some(({ variation }) => variation === wanted)) this.ticked.set([wanted]);
+        const path = (each = url) => each.toString().split(/[?#]/)[0];
+        if (!services.length) this.element.scrollIntoView();
+        else if (path(arrived?.previousNavigation?.finalUrl) !== path()) scrollTo(0, 0);
+        if (services.length) this.open();
       });
     });
     // So that it is read out, and seen.
@@ -456,8 +714,26 @@ export class Booking {
       const heading = this.result()?.nativeElement;
       if (!heading) return;
       heading.focus({ preventScroll: true });
-      this.element.scrollIntoView();
+      this.panel().nativeElement.scrollTop = 0;
     });
+  }
+
+  protected open(): void {
+    this.wasOpened.set(true);
+    this.isOpen.set(true);
+    const panel = this.panel().nativeElement;
+    if (!panel.open) panel.showModal();
+  }
+
+  protected closed(): void {
+    this.isOpen.set(false);
+    this.done.set(null);
+  }
+
+  /** Closes outside the window. */
+  protected leave({ target }: Event): void {
+    const panel = this.panel().nativeElement;
+    if (target === panel) panel.close();
   }
 
   protected facts(services: OfferedService[]): string {

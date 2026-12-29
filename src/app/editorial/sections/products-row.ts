@@ -4,33 +4,52 @@ import { RouterLink } from '@angular/router';
 import { Page, Product } from '../../shared/catalogue';
 import { collectionRequest } from '../../shared/collections';
 import { CONTENT, SectionOf } from '../../shared/content';
+import { Accent } from '../accent';
 import { ProductCard } from '../product-card';
 
 @Component({
   selector: 'app-products-row',
-  imports: [ProductCard, RouterLink],
+  imports: [Accent, ProductCard, RouterLink],
   template: `
     @if (products().length) {
-      <section class="section wrap" [attr.aria-labelledby]="section().collection">
-        <div class="top">
-          <h2 [id]="section().collection">{{ section().heading }}</h2>
-          <a class="link" [routerLink]="['/collections', section().collection]">
-            See all<span class="hidden"> of {{ section().heading }}</span>
-          </a>
+      <section [class.tinted]="section().tinted" [attr.aria-labelledby]="section().collection">
+        <div class="section wrap">
+          <div class="top">
+            <div>
+              @if (section().brow; as brow) {
+                <p class="brow">{{ brow }}</p>
+              }
+              <h2 [id]="section().collection"><app-accent [text]="section().heading" /></h2>
+            </div>
+            <a class="link onward" [routerLink]="['/collections', section().collection]">
+              See all<span class="hidden"> of {{ section().heading.replaceAll('*', '') }}</span>
+            </a>
+          </div>
+          <ul class="shelf">
+            @for (product of products(); track product.id) {
+              <li><app-product-card [product]="product" /></li>
+            }
+          </ul>
         </div>
-        <ul class="shelf">
-          @for (product of products(); track product.id) {
-            <li><app-product-card [product]="product" /></li>
-          }
-        </ul>
       </section>
     }
   `,
   styles: `
+    .tinted {
+      background: var(--tint);
+    }
     .top {
-      display: grid;
-      justify-items: center;
-      margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      margin-bottom: clamp(1.75rem, 4vw, 3rem);
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brow {
+      margin-bottom: 0.5rem;
     }
   `,
 })

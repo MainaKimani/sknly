@@ -38,6 +38,7 @@ const opened = async (more: Partial<Offer> = {}, details = shop) => {
   };
   /** Chooses the facial, the first free time, and fills in the form. */
   const fill = async () => {
+    await tick('app-booking .open');
     await tick('app-booking input[type=checkbox]');
     await page.answer(ONLINE + 'free-times/', free);
     await tick('input[name=time]');
@@ -57,7 +58,7 @@ describe('booking', () => {
   it('sends what was chosen, at the price that was shown', async () => {
     const page = await opened();
     await page.fill();
-    expect(page.text()).toMatch(/Facial ?Wednesday 2 January at 9:00 am/);
+    expect(page.find('.chosen').textContent).toMatch(/Facial\s*Wednesday 2 January at 9:00 am/);
     await page.send();
     const sent = await page.answer(ONLINE + 'book/', { token: 't' }, 201);
     expect(sent.body).toEqual({
@@ -80,6 +81,9 @@ describe('booking', () => {
     await page.tick('[aria-label="Book: Nails"]');
     const { params } = await page.answer(ONLINE + 'free-times/', free);
     expect(params.get('services')).toBe('nails');
+    // The first day has nothing free.
+    expect(page.find<HTMLInputElement>('[name=day]').disabled).toBe(true);
+    expect(page.find<HTMLInputElement>('[name=day]:checked').ariaLabel).toContain('2 January');
   });
 
   it('sends the same key again only for the same booking', async () => {
@@ -114,6 +118,7 @@ describe('booking', () => {
 
   it('asks for a person first where one has to be chosen', async () => {
     const page = await opened({ picks_person: 'REQUIRED' });
+    await page.tick('app-booking .open');
     await page.tick('app-booking input[type=checkbox]');
     const person = page.find<HTMLSelectElement>('#person');
     person.value = 'asha';
@@ -134,7 +139,7 @@ describe('booking', () => {
 
   it('is on WhatsApp if it is switched off, or takes a deposit', async () => {
     const off = async (page: Awaited<ReturnType<typeof opened>>) => {
-      expect(page.find('app-booking form')).toBeNull();
+      expect(page.find('app-booking .open')).toBeNull();
       expect(page.find('app-booking a').getAttribute('href')).toContain('wa.me');
       expect(page.find('app-services a').getAttribute('href')).toContain('wa.me');
     };

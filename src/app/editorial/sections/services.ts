@@ -3,66 +3,64 @@ import { RouterLink } from '@angular/router';
 import { Bookings } from '../../shared/bookings';
 import { priceText } from '../../shared/catalogue';
 import { CONTENT, SectionOf } from '../../shared/content';
-import { SmartLink } from '../smart-link';
 import { Shop } from '../../shared/shop';
 
 /** The services of one category in Blendy. Each is booked in the form, or else on WhatsApp. */
 @Component({
   selector: 'app-services',
-  imports: [RouterLink, SmartLink],
+  imports: [RouterLink],
   template: `
     @if (services().length || first()) {
       <section aria-labelledby="services">
-        @if (section().art; as art) {
-          <img [src]="art" alt="" width="800" height="800" loading="lazy" />
-        }
         <div class="wrap section">
-          <div>
-            @if (first()) {
-              <h1 id="services">{{ section().heading }}</h1>
-            } @else {
-              <h2 id="services">{{ section().heading }}</h2>
-            }
-            <p>{{ section().text }}</p>
-            @if (section().more; as more) {
-              <app-smart-link [link]="more" />
-            }
-          </div>
+          @if (first()) {
+            <h1 id="services">{{ section().heading }}</h1>
+          } @else {
+            <h2 id="services" class="hidden">{{ section().heading }}</h2>
+          }
           <ul class="list">
             @for (service of services(); track service.id) {
               <li>
-                <h3>{{ service.name }}</h3>
-                <p>{{ service.facts }}</p>
-                @if (service.about; as about) {
-                  <p>{{ about.text }}</p>
-                  <ul class="includes" [attr.aria-label]="'What a ' + service.name + ' includes'">
-                    @for (each of about.includes; track each) {
-                      <li>{{ each }}</li>
-                    }
-                  </ul>
-                  <p class="soft">{{ about.note }}</p>
-                } @else {
-                  <p>{{ service.description }}</p>
-                }
-                @if (service.canBook) {
-                  <a
-                    class="button"
-                    fragment="book"
-                    [routerLink]="section().page"
-                    [attr.aria-label]="'Book: ' + service.name"
-                    [queryParams]="{ service: service.variation }"
-                    >Book</a
-                  >
-                } @else if (service.whatsApp; as url) {
-                  <a
-                    class="link"
-                    target="_blank"
-                    rel="noopener"
-                    [href]="url"
-                    [attr.aria-label]="'Book on WhatsApp: ' + service.name"
-                    >Book on WhatsApp</a
-                  >
-                }
+                <div>
+                  <p class="brow">{{ service.time }}</p>
+                  <h3>{{ service.name }}</h3>
+                  <p class="soft">{{ service.about?.text ?? service.description }}</p>
+                  @if (service.about; as about) {
+                    <details>
+                      <summary>
+                        What it includes<span class="hidden">: {{ service.name }}</span>
+                      </summary>
+                      <ul>
+                        @for (each of about.includes; track each) {
+                          <li>{{ each }}</li>
+                        }
+                      </ul>
+                      <p class="soft">{{ about.note }}</p>
+                    </details>
+                  }
+                </div>
+                <div class="side">
+                  <p class="price">{{ service.price }}</p>
+                  @if (service.canBook) {
+                    <a
+                      class="button"
+                      fragment="book"
+                      [routerLink]="section().page"
+                      [attr.aria-label]="'Book: ' + service.name"
+                      [queryParams]="{ service: service.variation }"
+                      >Book</a
+                    >
+                  } @else if (service.whatsApp; as url) {
+                    <a
+                      class="link"
+                      target="_blank"
+                      rel="noopener"
+                      [href]="url"
+                      [attr.aria-label]="'Book on WhatsApp: ' + service.name"
+                      >Book on WhatsApp</a
+                    >
+                  }
+                </div>
               </li>
             }
           </ul>
@@ -71,70 +69,96 @@ import { Shop } from '../../shared/shop';
     }
   `,
   styles: `
-    section {
-      position: relative;
-      background: var(--tint);
-      overflow: hidden;
+    ul {
+      max-width: 54rem;
     }
-    /* Grows in from the edge, larger than the section. */
-    img {
-      position: absolute;
-      top: -9rem;
-      right: -9rem;
-      width: 22rem;
-      max-width: none;
+    .list {
+      border-block: 1px solid var(--line);
     }
-    .wrap {
-      position: relative;
-      display: grid;
-      gap: 2.5rem;
-    }
-    h1,
-    h2 {
-      font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4.25rem);
-      line-height: 1.06;
-    }
-    .wrap > div p {
-      max-width: 14rem;
-      margin-top: 1rem;
-      font-size: 1.125rem;
+    h1 + .list {
+      margin-top: 2.5rem;
     }
     .list > li {
-      display: grid;
-      justify-items: start;
-      gap: 0.25rem;
-      padding-block: 1.5rem 1rem;
-      border-top: 1px solid rgb(from var(--primary) r g b / 0.3);
-      font-variant-numeric: tabular-nums;
-    }
-    .button {
-      margin-block: 0.75rem 0.5rem;
-    }
-    .includes {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.375rem;
-      margin-block: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 3rem;
+      padding-block: 2.25rem;
     }
-    .includes li {
-      padding: 0.25rem 0.75rem;
-      background: var(--paper);
-      font-size: 0.9375rem;
+    .list > li + li {
+      border-top: 1px solid var(--line);
+    }
+    .list > li > div:first-child {
+      flex: 1 1 20rem;
+      max-width: 36rem;
     }
     h3 {
-      font: 400 1.75rem/1.2 var(--font-display);
+      margin-block: 0.375rem 0.5rem;
+      font: 400 2rem/1.15 var(--font-display);
     }
-    @media (min-width: 56rem) {
-      img {
-        inset: 17rem auto auto -9rem;
-        width: min(42rem, 48vw);
-      }
-      .wrap {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
-        min-height: 40rem;
-      }
-      .wrap > div {
-        align-self: start;
+    .side {
+      display: grid;
+      justify-items: end;
+      gap: 0.75rem;
+    }
+    .price {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .side .button {
+      min-width: 8rem;
+      min-height: 2.75rem;
+      padding-block: 0.5rem;
+    }
+    summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: '';
+      width: 0.6875rem;
+      height: 0.6875rem;
+      background: var(--accent);
+      mask: var(--chevron) center / contain no-repeat;
+      transition: rotate 0.25s;
+    }
+    [open] > summary::after {
+      rotate: 180deg;
+    }
+    details ul {
+      margin-bottom: 0.75rem;
+      columns: 14rem 2;
+    }
+    details li {
+      padding-block: 0.1875rem;
+    }
+    details li::before {
+      content: '';
+      display: inline-block;
+      width: 0.75rem;
+      height: 0.75rem;
+      margin-right: 0.625rem;
+      background: var(--accent);
+      mask: var(--tick) center / contain no-repeat;
+    }
+    @media (max-width: 40rem) {
+      .side {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
       }
     }
   `,
@@ -156,12 +180,8 @@ export class Services {
         name: service.name,
         description: service.description,
         about: this.section().about?.[service.variations[0]?.sku],
-        facts: [
-          service.duration_minutes && `${service.duration_minutes} minutes`,
-          priceText(service),
-        ]
-          .filter(Boolean)
-          .join(', '),
+        time: service.duration_minutes ? `${service.duration_minutes} minutes` : '',
+        price: priceText(service),
         variation: service.variations[0]?.id,
         canBook: this.bookings.canBook(service),
         whatsApp: this.shop.whatsApp(

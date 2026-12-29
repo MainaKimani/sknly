@@ -7,10 +7,13 @@ import { NotFound } from './not-found';
 import { Booking } from './sections/booking';
 import { Categories } from './sections/categories';
 import { Collections } from './sections/collections';
+import { Facts } from './sections/facts';
 import { Feature } from './sections/feature';
+import { Guide } from './sections/guide';
 import { Hero } from './sections/hero';
 import { ProductsRow } from './sections/products-row';
 import { Services } from './sections/services';
+import { Spread } from './sections/spread';
 import { Steps } from './sections/steps';
 import { Visit } from './sections/visit';
 
@@ -24,11 +27,14 @@ import { Visit } from './sections/visit';
     Booking,
     Categories,
     Collections,
+    Facts,
     Feature,
+    Guide,
     Hero,
     NotFound,
     ProductsRow,
     Services,
+    Spread,
     Steps,
     Visit,
   ],
@@ -37,6 +43,12 @@ import { Visit } from './sections/visit';
       @switch (section.type) {
         @case ('hero') {
           <app-hero [section]="section" />
+        }
+        @case ('facts') {
+          <app-facts [section]="section" />
+        }
+        @case ('guide') {
+          <app-guide [section]="section" />
         }
         @case ('services') {
           <app-services [section]="section" [first]="$first" />
@@ -57,7 +69,10 @@ import { Visit } from './sections/visit';
           <app-collections [section]="section" />
         }
         @case ('feature') {
-          <app-feature [section]="section" />
+          <app-feature [section]="section" [first]="$first" />
+        }
+        @case ('spread') {
+          <app-spread [section]="section" />
         }
         @case ('visit') {
           <app-visit [section]="section" />

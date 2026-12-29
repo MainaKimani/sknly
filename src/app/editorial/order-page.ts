@@ -147,7 +147,7 @@ import { PayByPhone } from './pay-by-phone';
     }
     h2 {
       margin-bottom: 1rem;
-      font-size: 1.5rem;
+      font-size: 1.75rem;
     }
     .pay {
       padding: 1.5rem;
@@ -190,8 +190,8 @@ import { PayByPhone } from './pay-by-phone';
       background: var(--line);
     }
     ol .reached::before {
-      border-color: var(--primary);
-      background: var(--primary);
+      border-color: var(--accent);
+      background: var(--accent);
     }
     ol .reached p:first-child {
       font-weight: 600;

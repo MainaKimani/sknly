@@ -35,7 +35,9 @@ export class Bag {
   /** False until this browser's own bag was read. The server never knows it. */
   readonly isReady = signal(false);
 
-  /** What was put in last, until it was shown. */
+  /** Whether the panel with the bag is open. */
+  readonly isOpen = signal(false);
+  /** What was put in last, for as long as that is said. */
   readonly justAdded = signal<Line | null>(null);
 
   constructor() {

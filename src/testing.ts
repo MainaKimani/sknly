@@ -64,7 +64,13 @@ export const order = (more: Partial<Order>): Order => ({
 export const content: Content = {
   name: 'Duka',
   description: 'A shop.',
-  menu: [],
+  menu: [
+    { label: 'Everything', path: '/shop' },
+    { label: 'Skincare', path: '/shop/skincare' },
+    { label: 'Care', path: '/care' },
+  ],
+  footer: { links: [], help: 'A question?' },
+  banners: { '/shop/skincare': { text: 'For every skin.', photo: '/campaign/skin.jpg' } },
   social: [],
   collections: [
     { slug: 'best-sellers', name: 'Best sellers', from: 'best-sellers' },
@@ -76,11 +82,11 @@ export const content: Content = {
       label: 'Our shop',
       slides: [
         {
-          ...{ heading: 'Soap and more', text: 'All of it.', photo: 'H-1', wall: '#eee' },
+          ...{ heading: 'Soap and more', text: 'All of it.', photo: 'H-1', name: 'Soap' },
           button: { label: 'Shop soap', to: '/shop/soap' },
         },
         {
-          ...{ heading: 'Our salon', text: 'Come in.', photo: '/salon.jpg', wall: '#eee' },
+          ...{ heading: 'Our salon', text: 'Come in.', photo: '/salon.jpg', name: 'Salon' },
           button: { label: 'Visit', to: '/shop' },
         },
       ],
@@ -89,11 +95,42 @@ export const content: Content = {
       ...{ type: 'services', heading: 'Salon', text: 'By appointment.' },
       ...{ category: 'Spa', page: '/care' },
     },
-    { type: 'categories', heading: 'Categories', pictures: { Skincare: 'SKN-1' } },
+    { type: 'categories', heading: 'Our *categories*', pictures: { Skincare: 'SKN-1' } },
     { type: 'products', heading: 'Best sellers', collection: 'best-sellers' },
     { type: 'visit', heading: 'Visit', text: 'Come.' },
   ],
   pages: [
+    {
+      slug: 'about',
+      title: 'About',
+      description: 'Who we are.',
+      sections: [
+        {
+          ...{ type: 'feature', id: 'top', heading: 'Who we are', text: 'Two sisters.' },
+          button: { label: 'Shop', to: '/shop' },
+        },
+      ],
+    },
+    {
+      slug: 'guide',
+      title: 'Guide',
+      description: 'What suits you.',
+      sections: [
+        {
+          ...{ type: 'guide', heading: 'Guide', note: 'No diagnosis.', result: 'For you.' },
+          questions: [
+            {
+              question: 'What bothers you?',
+              answers: [
+                { label: 'Acne', note: 'Spots', collection: 'acne' },
+                { label: 'Nothing', note: 'Lucky', collection: 'best-sellers' },
+              ],
+            },
+          ],
+          link: { label: 'Ask us', to: '/care' },
+        },
+      ],
+    },
     {
       slug: 'care',
       title: 'Care',
@@ -116,6 +153,10 @@ export const content: Content = {
 /** A page of the store without a backend. */
 export async function openPage(url: string, keepsStorage = false) {
   if (!keepsStorage) localStorage.clear();
+  // The test browser has no windows of its own.
+  HTMLDialogElement.prototype.showModal ??= function () {
+    this.open = true;
+  };
   TestBed.configureTestingModule({
     providers: [
       provideRouter(routes, withComponentInputBinding()),

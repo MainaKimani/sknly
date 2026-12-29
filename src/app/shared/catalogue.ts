@@ -71,7 +71,7 @@ export function priceText({ variations }: Pick<Product, 'variations'>): string {
   return (Math.max(...prices) > least ? 'From ' : '') + shillings(least);
 }
 
-const canBuy = ({ in_stock, price }: Variation) => in_stock && price !== null;
+export const canBuy = ({ in_stock, price }: Variation) => in_stock && price !== null;
 
 export const isSoldOut = ({ variations }: Pick<Product, 'variations'>) => !variations.some(canBuy);
 

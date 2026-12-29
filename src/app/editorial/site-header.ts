@@ -1,18 +1,32 @@
 import { ViewportScroller } from '@angular/common';
-import { Component, ElementRef, inject } from '@angular/core';
+import { Component, ElementRef, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Bag } from '../shared/bag';
 import { CONTENT } from '../shared/content';
 import { Shop } from '../shared/shop';
+import { Found } from './found';
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink],
+  imports: [Found, RouterLink],
   template: `
     @if (shop.details()?.notice; as notice) {
-      <p class="strip">{{ notice }}</p>
-    } @else if (shop.delivery(); as delivery) {
-      <p class="strip">{{ delivery }}, free to collect</p>
+      <p class="strip dark">{{ notice }}</p>
+    } @else if (!isHidden() && shop.delivery()) {
+      <p class="strip dark">
+        {{ shop.delivery() }}
+        @if (store.strip; as strip) {
+          <span class="dot" aria-hidden="true">·</span>{{ strip }}
+        }
+        @if (shop.details()?.contact_phone; as phone) {
+          <span class="wide"><span class="dot" aria-hidden="true">·</span>{{ phone }}</span>
+        }
+        <button type="button" aria-label="Hide this line" (click)="isHidden.set(true)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </button>
+      </p>
     }
     <header>
       <button type="button" class="tool menu" aria-label="Menu" (click)="menu.showModal()">
@@ -20,24 +34,24 @@ import { Shop } from '../shared/shop';
       </button>
       <a class="brand" routerLink="/">{{ store.name }}</a>
       <div class="tools">
-        <button type="button" class="tool" aria-label="Search" (click)="finder.showModal()">
+        <button type="button" class="tool" aria-label="Search" (click)="find(finder)">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="M15.5 15.5L21 21" />
           </svg>
         </button>
-        <a
-          class="tool"
-          routerLink="/bag"
+        <button
+          type="button"
+          class="tool bag"
+          (click)="bag.isOpen.set(true)"
           [attr.aria-label]="'Bag, ' + bag.count() + (bag.count() === 1 ? ' item' : ' items')"
         >
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4.5 8h15l1 13h-17zM8.5 8a3.5 3.5 0 017 0" />
           </svg>
-          @if (bag.count()) {
-            <span class="count">{{ bag.count() }}</span>
-          }
-        </a>
+          <span class="word">Bag</span>
+          <span class="count" [class.none]="!bag.count()">{{ bag.count() }}</span>
+        </button>
       </div>
       <nav aria-label="Shop">
         <ul>
@@ -65,26 +79,44 @@ import { Shop } from '../shared/shop';
       </ul>
     </dialog>
 
-    <dialog #finder class="panel top" aria-label="Search" (click)="leave($event, finder)">
-      <button type="button" class="close" aria-label="Close" (click)="finder.close()">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M5 5l14 14M19 5L5 19" />
-        </svg>
-      </button>
-      <form role="search" (submit)="search($event, finder)">
-        <label for="search">What are you looking for?</label>
-        <div>
-          <input id="search" name="q" type="search" autocomplete="off" autofocus />
-          <button type="submit" class="link">Search</button>
-        </div>
-      </form>
-      <ul>
-        @for (each of store.collections; track each.slug) {
-          <li>
-            <a class="link unlined" [routerLink]="['/collections', each.slug]">{{ each.name }}</a>
-          </li>
-        }
-      </ul>
+    <dialog
+      #finder
+      class="panel top"
+      aria-label="Search"
+      (click)="leave($event, finder)"
+      (close)="isFinding.set(false)"
+    >
+      @if (isFinding()) {
+        <form role="search" (submit)="search($event, finder)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="M15.5 15.5L21 21" />
+          </svg>
+          <input
+            name="q"
+            type="search"
+            autocomplete="off"
+            autofocus
+            placeholder="What are you looking for?"
+            aria-label="What are you looking for?"
+            (input)="type($any($event.target).value)"
+          />
+          <button type="submit">Search</button>
+          <button type="button" class="close" aria-label="Close" (click)="finder.close()">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l14 14M19 5L5 19" />
+            </svg>
+          </button>
+        </form>
+        <app-found [q]="typed()" />
+        <ul>
+          @for (each of store.collections; track each.slug) {
+            <li>
+              <a class="link unlined" [routerLink]="['/collections', each.slug]">{{ each.name }}</a>
+            </li>
+          }
+        </ul>
+      }
     </dialog>
   `,
   styles: `
@@ -93,10 +125,34 @@ import { Shop } from '../shared/shop';
     }
     .strip {
       padding: 0.4375rem var(--edge);
-      background: var(--primary);
-      color: var(--on-primary);
-      font-size: 0.8125rem;
+      position: relative;
+      padding-inline: 2.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      line-height: 1.8;
       text-align: center;
+      text-transform: uppercase;
+    }
+    .strip button {
+      position: absolute;
+      inset: 0 0.25rem 0 auto;
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .strip .icon {
+      width: 0.8125rem;
+      height: 0.8125rem;
+    }
+    .dot {
+      margin-inline: 0.75rem;
+      color: var(--rose);
+    }
+    .wide {
+      display: none;
     }
     header {
       position: sticky;
@@ -104,10 +160,12 @@ import { Shop } from '../shared/shop';
       z-index: 10;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
       align-items: center;
       height: var(--header);
       padding-inline: var(--edge);
-      background: var(--paper);
+      background: rgb(from var(--paper) r g b / 0.95);
+      backdrop-filter: blur(12px);
       box-shadow: 0 2px 14px rgb(from var(--ink) r g b / 0.09);
     }
     nav {
@@ -115,8 +173,8 @@ import { Shop } from '../shared/shop';
     }
     .brand {
       font: 400 1.75rem/1 var(--font-display);
-      letter-spacing: 0.09em;
-      margin-right: -0.09em;
+      letter-spacing: 0.26em;
+      margin-right: -0.26em;
       text-decoration: none;
     }
     .tools {
@@ -146,12 +204,16 @@ import { Shop } from '../shared/shop';
       min-width: 1.125rem;
       padding-inline: 0.25rem;
       border-radius: 1rem;
-      background: var(--primary);
-      color: #fff;
+      background: var(--accent);
+      color: var(--on-primary);
       font-size: 0.6875rem;
       font-weight: 600;
       line-height: 1.125rem;
       text-align: center;
+    }
+    .none,
+    .word {
+      display: none;
     }
     .side {
       --from: translateX(-100%);
@@ -161,46 +223,58 @@ import { Shop } from '../shared/shop';
     .side li a {
       display: block;
       padding-block: 0.625rem;
-      font: 400 2rem/1.2 var(--font-display);
+      border-bottom: 1px solid var(--line);
+      font: 400 1.75rem/1.2 var(--font-display);
       text-decoration: none;
     }
     .top {
       --from: translateY(-100%);
       width: 100%;
-      padding-bottom: 3rem;
+      padding-block: 1rem 2rem;
     }
-    .top form,
-    .top ul {
-      max-width: 48rem;
+    .top > * {
+      display: block;
+      max-width: 64rem;
       margin-inline: auto;
     }
-    .top label {
-      color: var(--ink-soft);
-    }
-    .top form div {
+    .top form {
       display: flex;
-      align-items: end;
-      gap: 1.5rem;
+      align-items: center;
+      gap: 0.75rem;
       border-bottom: 1px solid var(--ink);
+    }
+    .top form:focus-within {
+      box-shadow: 0 1px 0 var(--ink);
+    }
+    .top form > .icon {
+      flex: none;
+      width: 1.125rem;
+      color: var(--accent);
     }
     .top input {
       flex: 1;
       min-width: 0;
-      height: 4rem;
+      height: 3.5rem;
       padding: 0;
       border: 0;
       border-radius: 0;
       outline: none;
       background: none;
-      font: 400 2rem/1 var(--font-display);
+      font-size: 1rem;
     }
-    .top form div:focus-within {
-      box-shadow: 0 1px 0 var(--ink);
-    }
-    .top form button {
+    .top [type='submit'] {
+      min-height: 2.75rem;
+      padding: 0;
       border: 0;
       background: none;
-      padding: 0;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .top .close {
+      height: 2.75rem;
+      margin: 0 -0.75rem 0 0;
     }
     .top ul {
       display: flex;
@@ -208,39 +282,90 @@ import { Shop } from '../shared/shop';
       gap: 0 1.75rem;
       margin-top: 1.25rem;
     }
-    @media (min-width: 60rem) {
+    .top ul a {
+      font-size: 0.8125rem;
+    }
+    @media (min-width: 48rem) {
+      .bag {
+        grid-auto-flow: column;
+        gap: 0.625rem;
+        width: auto;
+        height: 2.625rem;
+        margin: 0 0.6875rem 0 0.5rem;
+        padding-inline: 1.25rem;
+        background: var(--primary);
+        color: var(--on-primary);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: background 0.25s;
+      }
+      .bag:hover {
+        background: var(--accent);
+      }
+      .bag .icon {
+        width: 1rem;
+        height: 1rem;
+      }
+      .word,
+      .wide {
+        display: inline;
+      }
+      .count {
+        position: static;
+        display: inline;
+        min-width: 0;
+        padding: 0;
+        background: none;
+        color: #e8c5d0;
+        font-size: inherit;
+        font-weight: 500;
+      }
+      .count::before {
+        content: '(';
+      }
+      .count::after {
+        content: ')';
+      }
+    }
+    /* From here all of the menu fits on one line with the name and the bag. */
+    @media (min-width: 80rem) {
       header {
-        align-content: center;
-        row-gap: 0.375rem;
+        grid-template-columns: auto 1fr auto;
       }
       .menu {
         display: none;
       }
       .brand {
-        grid-column: 2;
-        font-size: 2.5rem;
+        order: -2;
       }
       nav {
         display: block;
-        grid-column: 1 / -1;
+        order: -1;
       }
       nav ul {
         display: flex;
         justify-content: center;
-        gap: 2rem;
+        gap: clamp(1.125rem, 1.9vw, 2.25rem);
       }
       nav a {
         display: inline-flex;
         align-items: center;
         min-height: 2.75rem;
-        background: linear-gradient(var(--ink), var(--ink)) left 0 bottom 0.5rem / 0 1px no-repeat;
+        background: linear-gradient(var(--accent), var(--accent)) left 0 bottom 0.5rem / 0 1px
+          no-repeat;
+        color: var(--ink-soft);
         font-size: 0.9375rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
         text-decoration: none;
         white-space: nowrap;
       }
       nav a:hover,
       nav a.here {
         background-size: 100% 1px;
+        color: var(--accent);
       }
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -255,6 +380,10 @@ export class SiteHeader {
   protected store = inject(CONTENT);
   protected shop = inject(Shop);
   protected bag = inject(Bag);
+  protected isHidden = signal(false);
+  protected isFinding = signal(false);
+  protected typed = signal('');
+  private typing?: ReturnType<typeof setTimeout>;
 
   constructor() {
     // So that links to a part of a page do not put it under the header.
@@ -266,6 +395,18 @@ export class SiteHeader {
   protected isHere = (path: string) =>
     path !== '/' &&
     this.router.lastSuccessfulNavigation()?.finalUrl?.toString().split(/[?#]/)[0] === path;
+
+  protected find(finder: HTMLDialogElement): void {
+    this.typed.set('');
+    this.isFinding.set(true);
+    finder.showModal();
+  }
+
+  /** Waits for a pause, so that not every letter is looked up. */
+  protected type(value: string): void {
+    clearTimeout(this.typing);
+    this.typing = setTimeout(() => this.typed.set(value.trim()), 250);
+  }
 
   protected search(event: Event, finder: HTMLDialogElement): void {
     event.preventDefault();
