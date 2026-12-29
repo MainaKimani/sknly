@@ -21,6 +21,14 @@ export const routes: Routes = [
     loadComponent: () => import('./editorial/product-page').then((m) => m.ProductPage),
   },
   { path: 'bag', loadComponent: () => import('./editorial/bag-page').then((m) => m.BagPage) },
+  {
+    path: 'checkout',
+    loadComponent: () => import('./editorial/checkout-page').then((m) => m.CheckoutPage),
+  },
+  {
+    path: 'orders/:token',
+    loadComponent: () => import('./editorial/order-page').then((m) => m.OrderPage),
+  },
   // The pages of the content file.
   {
     path: ':page',

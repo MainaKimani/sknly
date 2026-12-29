@@ -6,6 +6,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app/app.routes';
 import { Product, Variation } from './app/shared/catalogue';
 import { Content, CONTENT } from './app/shared/content';
+import { Order } from './app/shared/orders';
 
 export const variation = (
   id: string,
@@ -48,6 +49,16 @@ export const shop = {
   allow_pay_on_delivery: false,
   booking_name: 'duka',
 };
+
+export const order = (more: Partial<Order>): Order => ({
+  ...{ sale: 'abcdef12-0000', stage: 'PLACED', method: 'DELIVERY', items: [] },
+  ...{ pay_on_delivery: false, payment_status: 'UNPAID', is_cancelled: false, expired: false },
+  ...{ can_pay: true, shipping_fee: '250.00', coupon_discount: '0.00' },
+  ...{ total_amount: '2250.00', balance_due: '2250.00' },
+  ...{ courier_name: '', courier_phone: '', courier_reference: '' },
+  timeline: [{ step: 'PLACED', at: '2026-12-30T09:00:00+03:00' }],
+  ...more,
+});
 
 /** Another business than SKNLY, as the template serves them all. */
 export const content: Content = {
@@ -103,8 +114,8 @@ export const content: Content = {
 };
 
 /** A page of the store without a backend. */
-export async function openPage(url: string) {
-  localStorage.clear();
+export async function openPage(url: string, keepsStorage = false) {
+  if (!keepsStorage) localStorage.clear();
   TestBed.configureTestingModule({
     providers: [
       provideRouter(routes, withComponentInputBinding()),

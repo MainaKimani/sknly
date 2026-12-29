@@ -84,6 +84,10 @@ export class Bag {
     this.write(this.lines().filter((line) => line.variation !== variation));
   }
 
+  clear(): void {
+    this.write([]);
+  }
+
   private change(variation: string, more: Partial<Line>): void {
     this.write(
       this.lines().map((line) => (line.variation === variation ? { ...line, ...more } : line)),

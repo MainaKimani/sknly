@@ -16,6 +16,12 @@ export class PageInfo {
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.removeTag('name="robots"');
+  }
+
+  /** Keeps a shopper's own page out of search engines, until the next page is set. */
+  hide(): void {
+    this.meta.updateTag({ name: 'robots', content: 'noindex' });
   }
 
   /** Tells search engines and caches, which do not read the page's words. */

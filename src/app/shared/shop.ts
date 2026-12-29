@@ -25,6 +25,9 @@ export class Shop {
     return { ...shop, delivery_zones: [...shop.delivery_zones].sort((a, b) => +a.fee - +b.fee) };
   });
 
+  readonly failed = computed(() => !!this.asked.error());
+  reload = () => this.asked.reload();
+
   /** "Delivery from KSh 250". Empty until it is known. */
   readonly delivery = computed(() => {
     const shop = this.details();

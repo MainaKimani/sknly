@@ -25,6 +25,7 @@ import {
 } from '../../shared/bookings';
 import { shillings } from '../../shared/catalogue';
 import { CONTENT, SectionOf } from '../../shared/content';
+import { Attempt, Problems, problemsIn } from '../../shared/sending';
 import { Shop } from '../../shared/shop';
 
 /** Days shown at once. */
@@ -245,49 +246,7 @@ const MOST = 10;
       font: 400 1.5rem/1.2 var(--font-display);
     }
     .choices {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 0.5rem;
-    }
-    .choices label {
-      position: relative;
-    }
-    .choices input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      opacity: 0;
-      cursor: pointer;
-    }
-    .choices span {
-      display: grid;
-      place-content: center;
-      min-height: 3rem;
-      padding: 0.5rem 1.25rem;
-      border: 1px solid var(--line);
-      font-variant-numeric: tabular-nums;
-      transition: border-color 0.2s;
-    }
-    .choices small {
-      font-size: 0.875rem;
-    }
-    .choices label:hover span {
-      border-color: var(--primary);
-    }
-    .choices input:checked + span {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-    .choices input:focus-visible + span {
-      outline: 2px solid var(--ink);
-      outline-offset: 2px;
-    }
-    .choices input:disabled + span {
-      opacity: 0.5;
     }
     .days,
     .times {
@@ -318,21 +277,8 @@ const MOST = 10;
       background: none;
       text-decoration: underline;
     }
-    .field > label {
-      display: block;
-    }
-    select,
-    .field input {
-      width: 100%;
+    .field > select {
       max-width: 26rem;
-      height: 3.25rem;
-      padding: 0 1rem;
-      border: 1px solid var(--line);
-      border-radius: 0;
-      background: var(--paper);
-    }
-    .field input[aria-invalid] {
-      border-color: var(--primary);
     }
     .details {
       width: min(100%, 26rem);
@@ -345,16 +291,6 @@ const MOST = 10;
     .details .field > label {
       margin: 0 0 0.375rem;
       font: 500 1rem/1.4 var(--font-text);
-    }
-    .details .field p {
-      margin-top: 0.375rem;
-      color: var(--ink-soft);
-      font-size: 0.875rem;
-    }
-    .problem,
-    .details .field p.problem {
-      color: var(--primary);
-      font-weight: 500;
     }
     .end {
       display: grid;
@@ -491,14 +427,13 @@ export class Booking {
   );
 
   protected sending = signal(false);
-  protected problems = signal<Record<string, string>>({});
+  protected problems = signal<Problems>({});
   protected done = signal<{ asked: boolean; what: string; when: string; email: string } | null>(
     null,
   );
   private result = viewChild<ElementRef<HTMLElement>>('result');
   private element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  /** Sent along, so that trying the same again does not book twice. */
-  private attempt = { body: '', key: '' };
+  private attempt = new Attempt();
 
   constructor() {
     afterNextRender(() => this.isLive.set(true));
@@ -565,47 +500,27 @@ export class Booking {
       when: `${longDay(this.time())} at ${clock(this.time())}`,
       email,
     };
-    if (this.attempt.body !== JSON.stringify(body)) {
-      this.attempt = {
-        body: JSON.stringify(body),
-        // Not randomUUID, which browsers keep from pages without https.
-        key: [...crypto.getRandomValues(new Uint32Array(4))].map((n) => n.toString(36)).join('-'),
-      };
-    }
     this.sending.set(true);
     this.problems.set({});
     try {
       await firstValueFrom(
         this.http.post(this.bookings.address() + 'book/', body, {
-          headers: { 'Idempotency-Key': this.attempt.key },
+          headers: this.attempt.headers(body),
         }),
       );
       this.ticked.set([]);
       this.done.set(made);
       this.free.reload();
     } catch (error) {
-      const problems = this.problemsIn(error as HttpErrorResponse);
+      const problems = problemsIn(error as HttpErrorResponse, [
+        ...['services', 'starts_at'],
+        ...this.fields.map(({ name }) => name),
+      ]);
       this.problems.set(problems);
       if (problems['starts_at']) this.free.reload();
       if (problems['services']) this.bookings.refresh();
     } finally {
       this.sending.set(false);
     }
-  }
-
-  /** What Blendy found wrong, by field. What has no place of its own goes above the button. */
-  private problemsIn({ status, error }: HttpErrorResponse): Record<string, string> {
-    if (status === 429) return { detail: 'That was tried too often. Wait a while, or message us.' };
-    if (status !== 400 || !error || typeof error !== 'object') {
-      return { detail: 'It could not be booked. Check your connection and try again.' };
-    }
-    const shown = ['services', 'starts_at', ...this.fields.map(({ name }) => name)];
-    const problems: Record<string, string> = {};
-    for (const [name, said] of Object.entries(error)) {
-      const words = [said].flat(3).filter((each) => typeof each === 'string');
-      problems[shown.includes(name) ? name : 'detail'] =
-        words.join(' ') || 'This cannot be booked online. Message us instead.';
-    }
-    return problems;
   }
 }

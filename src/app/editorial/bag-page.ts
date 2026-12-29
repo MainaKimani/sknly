@@ -77,8 +77,11 @@ import { Shop } from '../shared/shop';
             <span>Total</span> <span>{{ shillings(bag.total()) }}</span>
           </p>
           <p class="soft">Without delivery. {{ shop.delivery() }}.</p>
+          @if (!gone().size) {
+            <a class="button" routerLink="/checkout">Check out</a>
+          }
           @if (!gone().size && order(); as order) {
-            <a class="button" [href]="order" target="_blank" rel="noopener">Order on WhatsApp</a>
+            <a class="link" [href]="order" target="_blank" rel="noopener">Order on WhatsApp</a>
           }
         </div>
       } @else if (bag.isReady()) {
@@ -188,7 +191,7 @@ export class BagPage {
   protected shillings = shillings;
   protected link = (line: Line) => linkTo({ id: line.product, name: line.name });
 
-  // Until there is a checkout.
+  /** For whoever would rather talk to somebody. */
   protected order = computed(() => {
     const lines = this.bag
       .lines()
