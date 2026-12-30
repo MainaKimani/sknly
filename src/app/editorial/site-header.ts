@@ -40,6 +40,14 @@ import { Found } from './found';
             <path d="M15.5 15.5L21 21" />
           </svg>
         </button>
+        @if (!shop.details()?.notice) {
+          <a class="tool account" routerLink="/account" aria-label="Your account">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4.5 21a7.5 7.5 0 0115 0" />
+            </svg>
+          </a>
+        }
         <button
           type="button"
           class="tool bag"
@@ -75,6 +83,10 @@ import { Found } from './found';
           <li>
             <a [routerLink]="item.path">{{ item.label }}</a>
           </li>
+        }
+        <!-- A demo has no accounts, as it sends no emails. -->
+        @if (!shop.details()?.notice) {
+          <li><a routerLink="/account">Your account</a></li>
         }
       </ul>
     </dialog>
@@ -211,6 +223,8 @@ import { Found } from './found';
       line-height: 1.125rem;
       text-align: center;
     }
+    /* On a phone it is in the menu, as there is no room for it here. */
+    .account,
     .none,
     .word {
       display: none;
@@ -286,6 +300,9 @@ import { Found } from './found';
       font-size: 0.8125rem;
     }
     @media (min-width: 48rem) {
+      .account {
+        display: grid;
+      }
       .bag {
         grid-auto-flow: column;
         gap: 0.625rem;

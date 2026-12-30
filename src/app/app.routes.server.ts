@@ -5,5 +5,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'bag', renderMode: RenderMode.Client },
   { path: 'checkout', renderMode: RenderMode.Client },
   { path: 'orders/:token', renderMode: RenderMode.Client },
+  { path: 'account', renderMode: RenderMode.Client },
+  { path: 'account/**', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Server },
 ];

@@ -70,3 +70,35 @@ export function standing(order: Order): string {
         : 'Your order was delivered.';
   }
 }
+
+/** An order in the list of a shopper's account. */
+export interface ListedOrder extends Pick<
+  Order,
+  | 'stage'
+  | 'method'
+  | 'items'
+  | 'total_amount'
+  | 'payment_status'
+  | 'pay_on_delivery'
+  | 'is_cancelled'
+> {
+  token: string;
+  number: string;
+  created_at: string;
+}
+
+/** Where it is, in a word or two. */
+export function whereItIs(order: ListedOrder): string {
+  const { stage, method, payment_status, pay_on_delivery, is_cancelled } = order;
+  if (is_cancelled) return 'Cancelled';
+  if (payment_status === 'REFUNDED') return 'Refunded';
+  if (stage === 'PLACED' && payment_status !== 'PAID' && !pay_on_delivery) return 'Not paid yet';
+  return {
+    PLACED: 'Placed',
+    CONFIRMED: 'Confirmed',
+    DISPATCHED: 'On its way',
+    READY: 'Ready to collect',
+    DELIVERED: method === 'COLLECTION' ? 'Collected' : 'Delivered',
+    FULFILLED: method === 'COLLECTION' ? 'Collected' : 'Delivered',
+  }[stage];
+}

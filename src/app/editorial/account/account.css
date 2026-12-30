@@ -1,0 +1,36 @@
+/* What the pages of an account have in common. */
+.page {
+  min-height: 60vh;
+  padding-block: 2rem 5rem;
+}
+.narrow {
+  max-width: 30rem;
+}
+.lead {
+  margin: 0.75rem 0 2rem;
+}
+form {
+  display: grid;
+  gap: 1.25rem;
+}
+form > .button {
+  justify-self: start;
+}
+section > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+}

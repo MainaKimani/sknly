@@ -29,6 +29,27 @@ export const routes: Routes = [
     path: 'orders/:token',
     loadComponent: () => import('./editorial/order-page').then((m) => m.OrderPage),
   },
+  {
+    path: 'account',
+    loadComponent: () => import('./editorial/account/account-page').then((m) => m.AccountPage),
+  },
+  {
+    path: 'account/new',
+    loadComponent: () => import('./editorial/account/register-page').then((m) => m.RegisterPage),
+  },
+  {
+    path: 'account/forgot',
+    loadComponent: () => import('./editorial/account/forgot-page').then((m) => m.ForgotPage),
+  },
+  // These two are where the links in emails lead. Blendy writes their addresses.
+  {
+    path: 'account/password',
+    loadComponent: () => import('./editorial/account/password-page').then((m) => m.PasswordPage),
+  },
+  {
+    path: 'account/email',
+    loadComponent: () => import('./editorial/account/email-page').then((m) => m.EmailPage),
+  },
   // The pages of the content file.
   {
     path: ':page',

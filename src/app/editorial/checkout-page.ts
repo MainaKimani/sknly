@@ -10,20 +10,23 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { Account, Address } from '../shared/account';
 import { Bag } from '../shared/bag';
 import { shillings } from '../shared/catalogue';
 import { PageInfo } from '../shared/page-info';
 import { Attempt, Problems, problemsIn } from '../shared/sending';
 import { Shop } from '../shared/shop';
+import { AddressFields } from './address-fields';
+import { FormField } from './form-field';
 
 /** Where the order goes and who it is for. Paying comes after, on the order's own page. */
 @Component({
   selector: 'app-checkout-page',
-  imports: [RouterLink],
+  imports: [AddressFields, FormField, RouterLink],
   template: `
     <div class="wrap page">
       <h1>Checkout</h1>
-      @if (bag.lines().length && shop.details(); as details) {
+      @if (bag.lines().length && account.isReady() && shop.details(); as details) {
         <form (submit)="place($event)">
           <div class="fields">
             <fieldset>
@@ -51,68 +54,75 @@ import { Shop } from '../shared/shop';
               @if (collects()) {
                 <p class="where">{{ details.address }}. We tell you when it is ready.</p>
               } @else {
-                @if (details.delivery_zones.length) {
-                  <div class="field">
-                    <label for="zone">Area</label>
-                    <select
-                      id="zone"
-                      required
-                      [attr.aria-invalid]="!!problems()['delivery_zone'] || null"
-                      aria-describedby="zone-help"
-                      (change)="zone.set($any($event.target).value)"
-                    >
-                      <option value="" hidden [selected]="!zone()">Choose your area</option>
-                      @for (each of details.delivery_zones; track each.id) {
-                        <option [value]="each.id" [selected]="each.id === zone()">
-                          {{ each.name }}, {{ fee(each.fee) }}
-                        </option>
-                      }
-                    </select>
-                    <p id="zone-help" [class.problem]="problems()['delivery_zone']">
-                      {{ problems()['delivery_zone'] || chosenZone()?.note }}
-                    </p>
+                @if (addresses().length) {
+                  <div class="saved" role="radiogroup" aria-label="Your addresses">
+                    @for (each of addresses(); track each.id) {
+                      <label>
+                        <input
+                          type="radio"
+                          name="saved"
+                          [checked]="each === saved()"
+                          (change)="chosen.set(each.id)"
+                        />
+                        <span>
+                          @if (each.label) {
+                            <b>{{ each.label }}</b>
+                          }
+                          {{ each.address }}
+                        </span>
+                      </label>
+                    }
+                    <label>
+                      <input
+                        type="radio"
+                        name="saved"
+                        [checked]="!saved()"
+                        (change)="chosen.set('')"
+                      />
+                      <span>Another address</span>
+                    </label>
                   </div>
                 }
-                <div class="field">
-                  <label for="shipping_address">Address</label>
-                  <textarea
-                    id="shipping_address"
+                @if (!saved() || !isOffered(saved()!)) {
+                  <app-address-fields
                     name="shipping_address"
-                    rows="3"
-                    required
-                    maxlength="255"
-                    autocomplete="street-address"
-                    [attr.aria-invalid]="!!problems()['shipping_address'] || null"
-                    aria-describedby="shipping_address-help"
-                  ></textarea>
-                  <p id="shipping_address-help" [class.problem]="problems()['shipping_address']">
-                    {{
-                      problems()['shipping_address'] ||
-                        'The town, road, building and house number, and anything that helps the rider.'
-                    }}
+                    [onlyArea]="!!saved()"
+                    [(zone)]="zone"
+                    [problems]="problems()"
+                  />
+                } @else if (problems()['delivery_zone'] || problems()['shipping_address']) {
+                  <p class="problem" role="alert">
+                    {{ problems()['delivery_zone'] || problems()['shipping_address'] }}
                   </p>
-                </div>
+                }
+                @if (account.me() && !saved()) {
+                  <label class="keep">
+                    <input type="checkbox" name="keep" checked />
+                    <span>Save this address to my account</span>
+                  </label>
+                }
               }
             </fieldset>
 
             <fieldset>
               <legend>Your details</legend>
-              @for (each of fields; track each.name) {
-                <div class="field">
-                  <label [for]="each.name">{{ each.label }}</label>
-                  <input
-                    required
-                    [id]="each.name"
-                    [name]="each.name"
-                    [type]="each.type"
-                    [autocomplete]="each.fill"
-                    [attr.aria-invalid]="!!problems()[each.name] || null"
-                    [attr.aria-describedby]="each.name + '-help'"
-                  />
-                  <p [id]="each.name + '-help'" [class.problem]="problems()[each.name]">
-                    {{ problems()[each.name] || each.help }}
-                  </p>
-                </div>
+              @if (!account.me() && !details.notice) {
+                <p class="soft">
+                  Have an account?
+                  <a routerLink="/account" [queryParams]="{ next: '/checkout' }">Sign in</a> to fill
+                  this in.
+                </p>
+              }
+              @for (each of fields(); track each.name) {
+                <app-form-field
+                  [name]="each.name"
+                  [label]="each.label"
+                  [type]="each.type"
+                  [fill]="each.fill"
+                  [help]="each.help"
+                  [value]="each.value"
+                  [problem]="problems()[each.name]"
+                />
               }
             </fieldset>
 
@@ -251,6 +261,30 @@ import { Shop } from '../shared/shop';
     .summary .button {
       width: 100%;
     }
+    .saved {
+      display: grid;
+      border-bottom: 1px solid var(--line);
+    }
+    .saved label,
+    .keep {
+      display: flex;
+      gap: 0.875rem;
+      align-items: baseline;
+      padding-block: 0.875rem;
+      cursor: pointer;
+    }
+    .saved label {
+      border-top: 1px solid var(--line);
+    }
+    .saved input,
+    .keep input {
+      flex: none;
+      accent-color: var(--primary);
+    }
+    .saved b {
+      display: block;
+      font-weight: 600;
+    }
     .empty {
       margin: 1rem 0 1.75rem;
     }
@@ -271,26 +305,49 @@ export class CheckoutPage {
   private router = inject(Router);
   protected bag = inject(Bag);
   protected shop = inject(Shop);
+  protected account = inject(Account);
 
   protected shillings = shillings;
   protected fee = (amount: number | string) => (+amount ? shillings(amount) : 'Free');
-  protected fields = [
-    { name: 'customer_name', label: 'Name', type: 'text', fill: 'name', help: '' },
-    {
-      ...{ name: 'customer_phone', label: 'Phone', type: 'tel', fill: 'tel' },
-      help: 'A Kenyan number, such as 0712 345 678.',
-    },
-    {
-      ...{ name: 'customer_email', label: 'Email', type: 'email', fill: 'email' },
-      help: 'For your receipt, and a link to follow your order.',
-    },
-  ];
+  /** Filled in for whoever is signed in. */
+  protected fields = computed(() => {
+    const me = this.account.me();
+    return [
+      {
+        ...{ name: 'customer_name', label: 'Name', type: 'text', fill: 'name', help: '' },
+        value: me?.name ?? '',
+      },
+      {
+        ...{ name: 'customer_phone', label: 'Phone', type: 'tel', fill: 'tel' },
+        help: 'A Kenyan number, such as 0712 345 678.',
+        value: me?.phone ?? '',
+      },
+      {
+        ...{ name: 'customer_email', label: 'Email', type: 'email', fill: 'email' },
+        help: 'For your receipt, and a link to follow your order.',
+        value: me?.email ?? '',
+      },
+    ];
+  });
 
   protected collects = signal(false);
   protected paysLater = signal(false);
   private zones = computed(() => this.shop.details()?.delivery_zones ?? []);
-  /** Chosen already if there is only one. */
-  protected zone = linkedSignal(() => (this.zones().length === 1 ? this.zones()[0].id : ''));
+  protected addresses = computed(() => this.account.me()?.addresses ?? []);
+  /** The id of a saved address, or empty for another one. */
+  protected chosen = linkedSignal(
+    () => this.addresses().find(({ is_preferred }) => is_preferred)?.id ?? '',
+  );
+  protected saved = computed(() => this.addresses().find(({ id }) => id === this.chosen()));
+  /** Whether its area is known, and still delivered to. */
+  protected isOffered = ({ delivery_zone }: Address) =>
+    !this.zones().length || this.zones().some(({ id }) => id === delivery_zone);
+  /** The saved address's own. Chosen already if there is only one. */
+  protected zone = linkedSignal(() => {
+    const saved = this.saved();
+    if (saved?.delivery_zone && this.isOffered(saved)) return saved.delivery_zone;
+    return this.zones().length === 1 ? this.zones()[0].id : '';
+  });
   protected chosenZone = computed(() => this.zones().find(({ id }) => id === this.zone()));
   /** For show, as Blendy sets it. Null until an area is chosen. */
   protected delivery = computed(() => {
@@ -329,7 +386,7 @@ export class CheckoutPage {
       customer_email: text('customer_email'),
       pay_on_delivery: this.paysLater(),
       ...(!this.collects() && {
-        shipping_address: text('shipping_address'),
+        shipping_address: this.saved()?.address ?? text('shipping_address'),
         delivery_zone: this.zone() || null,
       }),
     };
@@ -341,11 +398,16 @@ export class CheckoutPage {
           headers: this.attempt.headers(body),
         }),
       );
+      if (typed.has('keep')) {
+        const { shipping_address: address, delivery_zone } = body;
+        // The order is placed, whether this works or not.
+        this.account.saveAddress({ address, delivery_zone }).catch(() => {});
+      }
       // The order's page replaces this one, so that going back does not order again.
       await this.router.navigate(['/orders', order_token], { state: { phone }, replaceUrl: true });
       this.bag.clear();
     } catch (error) {
-      const names = this.fields.map(({ name }) => name);
+      const names = this.fields().map(({ name }) => name);
       this.problems.set(
         problemsIn(error as HttpErrorResponse, [
           ...['items', 'delivery_zone', 'shipping_address'],

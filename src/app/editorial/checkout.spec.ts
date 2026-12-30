@@ -20,7 +20,7 @@ const opened = async (more: Partial<typeof shop> = {}) => {
     await page.settle();
   };
   const type = (name: string, value: string) =>
-    (page.find<HTMLInputElement>(`[name=${name}]`).value = value);
+    (page.find<HTMLInputElement>(`:is(input, textarea)[name=${name}]`).value = value);
   const zone = async (id: string) => {
     const box = page.find<HTMLSelectElement>('#zone');
     box.value = id;
