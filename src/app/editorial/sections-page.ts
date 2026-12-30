@@ -1,12 +1,13 @@
 import { httpResource } from '@angular/common/http';
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { Category, Page } from '../shared/catalogue';
-import { CONTENT } from '../shared/content';
+import { CONTENT, isDraft } from '../shared/content';
 import { PageInfo } from '../shared/page-info';
 import { NotFound } from './not-found';
 import { Booking } from './sections/booking';
 import { Categories } from './sections/categories';
 import { Collections } from './sections/collections';
+import { Contact } from './sections/contact';
 import { Facts } from './sections/facts';
 import { Feature } from './sections/feature';
 import { Guide } from './sections/guide';
@@ -16,6 +17,7 @@ import { Services } from './sections/services';
 import { Spread } from './sections/spread';
 import { Steps } from './sections/steps';
 import { Visit } from './sections/visit';
+import { Words } from './sections/words';
 
 /**
  * The home page, or a page of the content file, with its sections in their order.
@@ -27,6 +29,7 @@ import { Visit } from './sections/visit';
     Booking,
     Categories,
     Collections,
+    Contact,
     Facts,
     Feature,
     Guide,
@@ -37,6 +40,7 @@ import { Visit } from './sections/visit';
     Spread,
     Steps,
     Visit,
+    Words,
   ],
   template: `
     @for (section of sections(); track section) {
@@ -77,6 +81,12 @@ import { Visit } from './sections/visit';
         @case ('visit') {
           <app-visit [section]="section" />
         }
+        @case ('words') {
+          <app-words [section]="section" [first]="$first" />
+        }
+        @case ('contact') {
+          <app-contact [section]="section" />
+        }
       }
     } @empty {
       <app-not-found />
@@ -104,8 +114,10 @@ export class SectionsPage {
     const info = inject(PageInfo);
     effect(() => {
       const found = this.found();
-      if (found) info.set(found.title, found.description);
-      else if (!this.page()) info.set();
+      if (found) {
+        info.set(found.title, found.description);
+        if (isDraft(found)) info.hide();
+      } else if (!this.page()) info.set();
     });
   }
 }

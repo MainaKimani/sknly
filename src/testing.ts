@@ -132,6 +132,21 @@ export const content: Content = {
       ],
     },
     {
+      slug: 'returns',
+      title: 'Returns',
+      description: 'Sending it back.',
+      sections: [
+        {
+          ...{ type: 'words', heading: 'Returns' },
+          parts: [
+            { heading: 'Cost', text: ['By area.'], areas: true },
+            { heading: 'Time', text: ['Soon.'], undecided: 'How many days.' },
+          ],
+        },
+        { type: 'contact', heading: 'Ask us', text: 'Any day.' },
+      ],
+    },
+    {
       slug: 'care',
       title: 'Care',
       description: 'We care.',

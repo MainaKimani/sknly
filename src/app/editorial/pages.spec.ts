@@ -327,3 +327,16 @@ describe('bag', () => {
     expect((await opened(null, 502)).text()).not.toContain('Sold out.');
   });
 });
+
+describe('a page to read', () => {
+  const zones = [{ id: 'z2', name: 'Elsewhere', fee: '450.00', note: '' }];
+  it('lists the areas, and says what is not decided', async () => {
+    const page = await openPage('/returns');
+    await page.answer('/api/organization/shop/', { ...shop, delivery_zones: zones });
+    expect(page.harness.routeNativeElement!.querySelectorAll('h1').length).toBeGreaterThan(0);
+    expect(page.text()).toContain('Elsewhere KSh 450');
+    expect(page.text()).toContain('Not decided yet: How many days.');
+    expect(document.querySelector('meta[name=robots]')?.getAttribute('content')).toBe('noindex');
+    expect(page.find('[href^="tel:"]').textContent).toContain('0712 345 678');
+  });
+});

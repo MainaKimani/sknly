@@ -5,11 +5,15 @@ Angular 22, rendered on the server. Products, prices, stock, contacts and delive
 come from `blendy-backend`.
 
 Built so far: home, listings, search, product pages, the bag, checkout with M-Pesa or pay on
-delivery, a page to follow an order, and booking for the salon and skin sessions.
+delivery, a page to follow an order, booking for the salon and skin sessions, accounts, and pages for
+contact, questions, delivery and returns, privacy and terms.
+
+In `content.ts`, `undecided` marks what the business still has to settle. The page says so and stays
+out of search engines until the last one is gone. **Clear them all before going live.**
 
 ## Run it
 
-Needs Node 22 and Blendy's backend, from its `feat/online-orders` branch or later.
+Needs Node 22 and Blendy's backend, from its `feat/shopper-accounts` branch or later.
 
 ```
 cp .env.example .env    # then fill in STORE_ID
@@ -35,6 +39,7 @@ DEMO=true PORT=4000 NG_ALLOWED_HOSTS=localhost npm run serve:ssr:store
   `public/assets/product_images/`. Then build again.
 - Every payment succeeds, unless the phone number ends in 000. An order moves one step every 20
   seconds; refresh its page to see it.
+- There are no accounts, as they need emails.
 - Orders and bookings are forgotten when the server restarts. Names, phones and emails are never
   kept.
 - `render.yaml` puts it on Render: New, Blueprint, then this repository.

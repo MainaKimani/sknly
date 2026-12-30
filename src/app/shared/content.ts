@@ -40,6 +40,18 @@ export interface Banner {
   focus?: string;
 }
 
+/** One matter in a text, under its own heading. */
+export interface WordsPart {
+  heading: string;
+  text: string[];
+  list?: string[];
+  /** Whether to list where it delivers and for how much, from Blendy. */
+  areas?: boolean;
+  /** What the business still has to settle. Said on the page, which search engines then skip. */
+  undecided?: string;
+  link?: Link;
+}
+
 /** The home page is a list of these. Most fill themselves from Blendy. */
 export type Section =
   | { type: 'hero'; label: string; slides: Slide[] }
@@ -116,7 +128,10 @@ export type Section =
         link: Link;
       }[];
     }
-  | { type: 'visit'; heading: string; text: string };
+  | { type: 'visit'; heading: string; text: string }
+  /** To read, as a policy. Folded, each heading is a question that opens its answer. */
+  | { type: 'words'; heading: string; text?: string; folded?: boolean; parts: WordsPart[] }
+  | { type: 'contact'; heading: string; text: string; undecided?: string };
 
 export type SectionOf<T extends Section['type']> = Extract<Section, { type: T }>;
 
@@ -128,6 +143,14 @@ export interface StorePage {
   description: string;
   sections: Section[];
 }
+
+/** Whether the business still has to settle something that the page says. */
+export const isDraft = ({ sections }: StorePage) =>
+  sections.some(
+    (each) =>
+      (each.type === 'contact' && !!each.undecided) ||
+      (each.type === 'words' && each.parts.some(({ undecided }) => !!undecided)),
+  );
 
 /** What a business says in its own words. Later this comes from its settings in Blendy. */
 export interface Content {
