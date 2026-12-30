@@ -669,12 +669,6 @@ export const content: Content = {
           type: 'contact',
           heading: 'Talk to us',
           text: 'About a size, your skin, a booking or an order. If it is about an order, have its number ready.',
-          undecided: 'The days and hours that the shop is open.',
-        },
-        {
-          type: 'visit',
-          heading: 'Come and see us',
-          text: 'Try on the clothes, ask about skincare, or collect your order for free.',
         },
       ],
     },

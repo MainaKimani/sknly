@@ -6,6 +6,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app/app.routes';
 import { Product, Variation } from './app/shared/catalogue';
 import { Content, CONTENT } from './app/shared/content';
+import { Branch } from './app/shared/hours';
 import { Order } from './app/shared/orders';
 
 export const variation = (
@@ -48,6 +49,7 @@ export const shop = {
   delivery_zones: [] as { id: string; name: string; fee: string; note: string }[],
   allow_pay_on_delivery: false,
   booking_name: 'duka',
+  branches: [] as Branch[],
 };
 
 export const order = (more: Partial<Order>): Order => ({

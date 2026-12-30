@@ -26,5 +26,46 @@
   ],
   "allow_pay_on_delivery": true,
   "booking_name": "sknly",
+  "branches": [
+    {
+      "id": "5a0f7c52-6f0e-4d0c-9b56-3b1f0c1f7a11",
+      "name": "Lavington",
+      "address": "Covo Square, 2nd Floor, Gitanga Road, Lavington, Nairobi",
+      "phone": "+254725749163",
+      "hours": [
+        {
+          "weekday": 1,
+          "starts": "09:00:00",
+          "ends": "18:00:00"
+        },
+        {
+          "weekday": 2,
+          "starts": "09:00:00",
+          "ends": "18:00:00"
+        },
+        {
+          "weekday": 3,
+          "starts": "09:00:00",
+          "ends": "18:00:00"
+        },
+        {
+          "weekday": 4,
+          "starts": "09:00:00",
+          "ends": "18:00:00"
+        },
+        {
+          "weekday": 5,
+          "starts": "09:00:00",
+          "ends": "18:00:00"
+        },
+        {
+          "weekday": 6,
+          "starts": "09:00:00",
+          "ends": "18:00:00"
+        }
+      ],
+      "other_hours": []
+    }
+  ],
   "notice": "This is a demo. Nothing is charged, delivered or emailed."
 }

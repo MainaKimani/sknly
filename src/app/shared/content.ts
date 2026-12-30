@@ -131,7 +131,8 @@ export type Section =
   | { type: 'visit'; heading: string; text: string }
   /** To read, as a policy. Folded, each heading is a question that opens its answer. */
   | { type: 'words'; heading: string; text?: string; folded?: boolean; parts: WordsPart[] }
-  | { type: 'contact'; heading: string; text: string; undecided?: string };
+  /** Phone, branches and opening hours, which all come from Blendy. */
+  | { type: 'contact'; heading: string; text: string };
 
 export type SectionOf<T extends Section['type']> = Extract<Section, { type: T }>;
 
@@ -146,11 +147,7 @@ export interface StorePage {
 
 /** Whether the business still has to settle something that the page says. */
 export const isDraft = ({ sections }: StorePage) =>
-  sections.some(
-    (each) =>
-      (each.type === 'contact' && !!each.undecided) ||
-      (each.type === 'words' && each.parts.some(({ undecided }) => !!undecided)),
-  );
+  sections.some((each) => each.type === 'words' && each.parts.some(({ undecided }) => !!undecided));
 
 /** What a business says in its own words. Later this comes from its settings in Blendy. */
 export interface Content {

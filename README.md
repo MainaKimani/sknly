@@ -8,12 +8,16 @@ Built so far: home, listings, search, product pages, the bag, checkout with M-Pe
 delivery, a page to follow an order, booking for the salon and skin sessions, accounts, and pages for
 contact, questions, delivery and returns, privacy and terms.
 
+The contact page fills itself from Blendy: the business's details, its branches, and their opening
+hours and closed days. Change them in the portal. The words of the other pages are in
+`src/store/content.ts`.
+
 In `content.ts`, `undecided` marks what the business still has to settle. The page says so and stays
 out of search engines until the last one is gone. **Clear them all before going live.**
 
 ## Run it
 
-Needs Node 22 and Blendy's backend, from its `feat/shopper-accounts` branch or later.
+Needs Node 22 and Blendy's backend, from its `feat/branches-for-shoppers` branch or later.
 
 ```
 cp .env.example .env    # then fill in STORE_ID

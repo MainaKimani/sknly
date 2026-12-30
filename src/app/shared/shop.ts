@@ -3,6 +3,7 @@ import { Location } from '@angular/common';
 import { computed, DOCUMENT, inject, Injectable } from '@angular/core';
 import { linkTo, shillings } from './catalogue';
 import { Link } from './content';
+import { Branch } from './hours';
 
 export interface ShopDetails {
   name: string;
@@ -14,6 +15,8 @@ export interface ShopDetails {
   allow_pay_on_delivery: boolean;
   /** By which Blendy takes its bookings. Empty if customers cannot book by themselves. */
   booking_name: string;
+  /** Where shoppers can go, the main one first. */
+  branches: Branch[];
   /** Said on top of every page. Only a demo has one. */
   notice?: string;
 }

@@ -339,4 +339,25 @@ describe('a page to read', () => {
     expect(document.querySelector('meta[name=robots]')?.getAttribute('content')).toBe('noindex');
     expect(page.find('[href^="tel:"]').textContent).toContain('0712 345 678');
   });
+
+  it('lists branches with their hours, or else the address', async () => {
+    const page = await openPage('/returns');
+    const town = {
+      ...{ id: 'b1', name: 'Town', address: 'Moi Avenue 4', phone: '0799 000 000' },
+      ...{ hours: [{ weekday: 1, starts: '09:00:00', ends: '17:00:00' }], other_hours: [] },
+    };
+    const karen = { ...town, id: 'b2', name: 'Karen', address: 'Karen Road', hours: [] };
+    await page.answer('/api/organization/shop/', { ...shop, branches: [town, karen] });
+    expect(page.text()).toContain('Our branches');
+    expect(page.find('app-contact dt').textContent).toBe('Monday');
+    expect(page.find('app-contact dd').textContent).toBe('9:00 am to 5:00 pm');
+    expect(page.text()).toContain('Karen Road');
+    expect(page.find('[href="tel:0799 000 000"]')).not.toBeNull();
+
+    TestBed.resetTestingModule();
+    const without = await openPage('/returns');
+    await without.answer('/api/organization/shop/', shop);
+    expect(without.text()).toContain('Where we are');
+    expect(without.find('address').textContent).toBe('Moi Avenue');
+  });
 });
