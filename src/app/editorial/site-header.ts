@@ -1,6 +1,7 @@
 import { ViewportScroller } from '@angular/common';
-import { Component, ElementRef, inject, signal } from '@angular/core';
+import { Component, computed, ElementRef, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { Account } from '../shared/account';
 import { Bag } from '../shared/bag';
 import { CONTENT } from '../shared/content';
 import { Shop } from '../shared/shop';
@@ -41,11 +42,14 @@ import { Found } from './found';
           </svg>
         </button>
         @if (!shop.details()?.notice) {
-          <a class="tool account" routerLink="/account" aria-label="Your account">
+          <a class="tool account" routerLink="/account" [attr.aria-label]="accountLabel()">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="4" />
               <path d="M4.5 21a7.5 7.5 0 0115 0" />
             </svg>
+            @if (who(); as name) {
+              <span class="who">{{ name }}</span>
+            }
           </a>
         }
         <button
@@ -86,7 +90,15 @@ import { Found } from './found';
         }
         <!-- A demo has no accounts, as it sends no emails. -->
         @if (!shop.details()?.notice) {
-          <li><a routerLink="/account">Your account</a></li>
+          <li>
+            <a class="mine" routerLink="/account" [attr.aria-label]="accountLabel()">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 21a7.5 7.5 0 0115 0" />
+              </svg>
+              {{ who() || 'Your account' }}</a
+            >
+          </li>
         }
       </ul>
     </dialog>
@@ -136,9 +148,8 @@ import { Found } from './found';
       display: contents;
     }
     .strip {
-      padding: 0.4375rem var(--edge);
       position: relative;
-      padding-inline: 2.5rem;
+      padding: 0.4375rem 2.5rem;
       font-size: 0.75rem;
       letter-spacing: 0.1em;
       line-height: 1.8;
@@ -241,6 +252,11 @@ import { Found } from './found';
       font: 400 1.75rem/1.2 var(--font-display);
       text-decoration: none;
     }
+    .side .mine {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
     .top {
       --from: translateY(-100%);
       width: 100%;
@@ -300,20 +316,43 @@ import { Found } from './found';
       font-size: 0.8125rem;
     }
     @media (min-width: 48rem) {
+      .account,
+      .bag {
+        width: auto;
+        height: 2.625rem;
+        padding-inline: 0.875rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+      }
       .account {
-        display: grid;
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        min-width: 2.75rem;
+        margin-left: 0.5rem;
+        border: 1px solid var(--line);
+        text-decoration: none;
+      }
+      .account:hover {
+        border-color: var(--ink);
+      }
+      .account .icon {
+        flex: none;
+        width: 1rem;
+        height: 1rem;
+      }
+      .who {
+        max-width: 5.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       .bag {
         grid-auto-flow: column;
         gap: 0.625rem;
-        width: auto;
-        height: 2.625rem;
         margin: 0 0.6875rem 0 0.5rem;
-        padding-inline: 1.25rem;
         background: var(--primary);
         color: var(--on-primary);
-        font-size: 0.8125rem;
-        font-weight: 500;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         transition: background 0.25s;
@@ -325,7 +364,6 @@ import { Found } from './found';
         width: 1rem;
         height: 1rem;
       }
-      .word,
       .wide {
         display: inline;
       }
@@ -364,7 +402,7 @@ import { Found } from './found';
       nav ul {
         display: flex;
         justify-content: center;
-        gap: clamp(1.125rem, 1.9vw, 2.25rem);
+        gap: 1rem;
       }
       nav a {
         display: inline-flex;
@@ -385,6 +423,18 @@ import { Found } from './found';
         color: var(--accent);
       }
     }
+    /* Narrower, the shopper's name needs the room. */
+    @media (min-width: 90rem) {
+      .word {
+        display: inline;
+      }
+      .bag {
+        padding-inline: 1.25rem;
+      }
+      nav ul {
+        gap: 1.9vw;
+      }
+    }
     @media (prefers-reduced-motion: no-preference) {
       nav a {
         transition: background-size 0.35s var(--ease);
@@ -397,6 +447,17 @@ export class SiteHeader {
   protected store = inject(CONTENT);
   protected shop = inject(Shop);
   protected bag = inject(Bag);
+  private account = inject(Account);
+  /** Empty until it is known whether somebody is signed in. */
+  protected who = computed(() =>
+    !this.account.isReady() || this.account.failed()
+      ? ''
+      : this.account.firstName() || (this.account.me() ? '' : 'Sign in?'),
+  );
+  protected accountLabel = computed(() => {
+    const name = this.account.firstName();
+    return name ? `${name}, your account` : this.who() || 'Your account';
+  });
   protected isHidden = signal(false);
   protected isFinding = signal(false);
   protected typed = signal('');

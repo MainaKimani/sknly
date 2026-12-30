@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { afterNextRender, computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 export interface Address {
@@ -32,13 +32,18 @@ export class Account {
   private http = inject(HttpClient);
 
   readonly me = signal<Me | null>(null);
-  /** False while it is being looked up. */
+  readonly firstName = computed(() => this.me()?.name.trim().split(/\s+/)[0] ?? '');
+  /** False while it is being looked up. The server never knows who it is. */
   readonly isReady = signal(false);
   /** Blendy did not say who it is. They may well be signed in. */
   readonly failed = signal(false);
 
   constructor() {
-    this.load();
+    afterNextRender(() => {
+      this.load();
+      // Signed in or out in another tab, such as the one that an email opened.
+      window.addEventListener('storage', ({ key }) => key === KEY && this.load());
+    });
   }
 
   async load(): Promise<void> {
@@ -51,7 +56,7 @@ export class Account {
         if ((error as HttpErrorResponse).status === 401) this.forget();
         else this.failed.set(true);
       }
-    }
+    } else this.me.set(null);
     this.isReady.set(true);
   }
 
