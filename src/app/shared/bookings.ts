@@ -1,6 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { computed, inject, Injectable } from '@angular/core';
-import { Page, Product } from './catalogue';
+import { Page, Product, shillings } from './catalogue';
 import { Shop } from './shop';
 
 /** What customers can book by themselves, from Blendy. */
@@ -8,7 +8,14 @@ export interface Offer {
   picks_person: 'NO' | 'OPTIONAL' | 'REQUIRED';
   needs_approval: boolean;
   last_day: string;
-  deposit: { deposit_type: 'NONE' | 'PERCENT' | 'AMOUNT' };
+  deposit: {
+    deposit_type: 'NONE' | 'PERCENT' | 'AMOUNT';
+    deposit_value: string | null;
+    /** Whoever cancels late, or does not come, loses it. */
+    keeps_missed_deposit: boolean;
+    /** Until this many hours before, it is given back. */
+    free_change_hours: number;
+  };
   branches: { id: string; name: string; address: string | null }[];
   services: OfferedService[];
 }
@@ -20,6 +27,27 @@ export interface OfferedService {
   minutes: number;
   branches: string[];
   people: { id: string; name: string; branches: string[] }[];
+}
+
+/** An appointment as Blendy shows it to whoever has its link. */
+export interface Appointment {
+  status: string;
+  /** The deposit that it waits for. */
+  to_pay: { sale: string; amount: string } | null;
+}
+
+/** What is paid to book, and when it is given back. Empty without a deposit. */
+export function depositTerms({ deposit }: Offer): string {
+  const { deposit_type, deposit_value, keeps_missed_deposit, free_change_hours: hours } = deposit;
+  if (deposit_type === 'NONE') return '';
+  const much =
+    deposit_type === 'PERCENT' ? `${Number(deposit_value)}%` : shillings(Number(deposit_value));
+  const until = !keeps_missed_deposit
+    ? 'if you cancel'
+    : hours
+      ? `if you cancel at least ${hours === 1 ? 'an hour' : hours + ' hours'} before`
+      : 'if you cancel before it starts';
+  return `You pay a deposit of ${much} by M-Pesa to book. It comes off the price, and you get it back ${until}.`;
 }
 
 const KENYA = 'Africa/Nairobi';
@@ -63,14 +91,8 @@ export class Bookings {
     return name ? `/api/appointments/online/${encodeURIComponent(name)}/` : undefined;
   });
   private asked = httpResource<Offer>(() => this.address());
-  /**
-   * Null if nothing can be booked here. That includes a business that asks for a
-   * deposit, as the store cannot take payments yet.
-   */
-  readonly offer = computed(() => {
-    const offer = this.asked.hasValue() ? this.asked.value() : null;
-    return offer?.deposit.deposit_type === 'NONE' ? offer : null;
-  });
+  /** Null if nothing can be booked here. */
+  readonly offer = computed(() => (this.asked.hasValue() ? this.asked.value() : null));
 
   /** It is certain that nothing can be booked here, and not only still loading. */
   readonly isOff = computed(

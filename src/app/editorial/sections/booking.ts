@@ -14,11 +14,13 @@ import {
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import {
+  Appointment,
   Bookings,
   clock,
   dateAndMonth,
   dateOf,
   daysAfter,
+  depositTerms,
   longDay,
   OfferedService,
   today,
@@ -28,6 +30,7 @@ import { shillings } from '../../shared/catalogue';
 import { CONTENT, SectionOf } from '../../shared/content';
 import { Attempt, Problems, problemsIn } from '../../shared/sending';
 import { Shop } from '../../shared/shop';
+import { PayByPhone } from '../pay-by-phone';
 import { SmartLink } from '../smart-link';
 
 /** Days shown at once. */
@@ -35,14 +38,23 @@ const DAYS = 14;
 /** As many services as Blendy takes for one appointment. */
 const MOST = 10;
 
+/** What was booked, to say it again. */
+interface Made {
+  what: string;
+  when: string;
+  email: string;
+  phone: string;
+}
+
 /**
  * Books straight into the diary in Blendy, which says what is free and has the last
- * word. It all happens in one window, opened by any link that ends in "#book". If
- * customers cannot book by themselves, it sends them to WhatsApp.
+ * word. It all happens in one window, opened by any link that ends in "#book". A
+ * deposit is paid there too, and until then the time is only kept. If customers
+ * cannot book by themselves, it sends them to WhatsApp.
  */
 @Component({
   selector: 'app-booking',
-  imports: [SmartLink],
+  imports: [PayByPhone, SmartLink],
   template: `
     <section class="section wrap" aria-labelledby="booking">
       <div class="box">
@@ -107,6 +119,49 @@ const MOST = 10;
               }
             </p>
             <button type="button" class="button" (click)="panel.close()">Done</button>
+          </div>
+        } @else if (held(); as made) {
+          <div class="done">
+            @if (due(); as due) {
+              <h2 id="visit-heading" tabindex="-1" #result>
+                Pay {{ shillings(due.amount) }} to book
+              </h2>
+              <p>{{ made.what }}, {{ made.when }}</p>
+              <p class="soft">This time is kept for you for 30 minutes. {{ terms() }}</p>
+              <app-pay-by-phone
+                [sale]="due.sale"
+                [amount]="due.amount"
+                [phone]="made.phone"
+                (paid)="check()"
+                (unsure)="check()"
+              />
+              <button type="button" class="button plain" [disabled]="sending()" (click)="giveUp()">
+                Give up this time
+              </button>
+            } @else if (isLost()) {
+              <h2 id="visit-heading" tabindex="-1" #result>This time is not kept any more</h2>
+              <p>
+                {{ made.what }}, {{ made.when }}, was not booked. If you have paid, message us and
+                we will sort it out.
+              </p>
+              <button type="button" class="button" (click)="again()">Choose another time</button>
+            } @else {
+              <h2 id="visit-heading" tabindex="-1" #result>One more step</h2>
+              @if (problems()['detail']) {
+                <p class="problem" role="alert">
+                  Your time is kept, but the deposit could not be loaded.
+                </p>
+                <button type="button" class="button" (click)="check()">Try again</button>
+              } @else {
+                <p class="soft" role="status">Getting your deposit ready…</p>
+              }
+            }
+            @if (whatsApp(); as url) {
+              <p class="other">
+                Any trouble?
+                <a target="_blank" rel="noopener" [href]="url">Message us on WhatsApp</a>
+              </p>
+            }
           </div>
         } @else if (services().length) {
           <form (submit)="book($event)">
@@ -281,11 +336,22 @@ const MOST = 10;
                     <p>{{ facts(chosen()) }}</p>
                   </div>
                 }
+                @if (terms(); as terms) {
+                  <p class="soft terms">{{ terms }}</p>
+                }
                 @if (problems()['detail']; as problem) {
                   <p class="problem" role="alert">{{ problem }}</p>
                 }
                 <button type="submit" class="button" [disabled]="sending() || !time()">
-                  {{ sending() ? 'Sending…' : needsApproval() ? 'Ask for this time' : 'Book' }}
+                  {{
+                    sending()
+                      ? 'Sending…'
+                      : terms()
+                        ? 'Continue to the deposit'
+                        : needsApproval()
+                          ? 'Ask for this time'
+                          : 'Book'
+                  }}
                 </button>
               </div>
               @if (whatsApp(); as url) {
@@ -504,6 +570,7 @@ const MOST = 10;
       opacity: 0.45;
       cursor: default;
     }
+    .terms,
     .other {
       font-size: 0.875rem;
     }
@@ -514,6 +581,9 @@ const MOST = 10;
       max-width: 38rem;
       margin-inline: auto;
       padding: 3.5rem var(--edge);
+    }
+    .done app-pay-by-phone {
+      width: 100%;
     }
     .done .icon {
       width: 2.5rem;
@@ -676,15 +746,22 @@ export class Booking {
       .join(', '),
   );
   protected needsApproval = computed(() => !!this.bookings.offer()?.needs_approval);
+  protected terms = computed(() => {
+    const offer = this.bookings.offer();
+    return offer ? depositTerms(offer) : '';
+  });
   protected whatsApp = computed(() =>
     this.shop.whatsApp(`Hello ${this.store.name}, ${this.section().message}`),
   );
 
   protected sending = signal(false);
   protected problems = signal<Problems>({});
-  protected done = signal<{ asked: boolean; what: string; when: string; email: string } | null>(
-    null,
-  );
+  protected done = signal<(Made & { asked: boolean }) | null>(null);
+  /** A time that waits for its deposit. Stays if the window is closed, to be paid later. */
+  protected held = signal<(Made & { token: string }) | null>(null);
+  protected due = signal<Appointment['to_pay']>(null);
+  protected isLost = signal(false);
+  protected shillings = shillings;
   private result = viewChild<ElementRef<HTMLElement>>('result');
   private element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private attempt = new Attempt();
@@ -723,6 +800,8 @@ export class Booking {
     this.isOpen.set(true);
     const panel = this.panel().nativeElement;
     if (!panel.open) panel.showModal();
+    // The time may have run out meanwhile.
+    if (this.held()) this.check();
   }
 
   protected closed(): void {
@@ -770,23 +849,31 @@ export class Booking {
       customer_phone: String(details['customer_phone']).trim(),
       customer_email: email,
     };
-    const made = {
-      asked: this.needsApproval(),
+    const made: Made = {
       what: this.names(),
       when: `${longDay(this.time())} at ${clock(this.time())}`,
       email,
+      phone: body.customer_phone,
     };
+    const hasDeposit = !!this.terms();
     this.sending.set(true);
     this.problems.set({});
     try {
-      await firstValueFrom(
-        this.http.post(this.bookings.address() + 'book/', body, {
+      const { token } = await firstValueFrom(
+        this.http.post<{ token: string }>(this.bookings.address() + 'book/', body, {
           headers: this.attempt.headers(body),
         }),
       );
+      // Or the same time could not be booked again after giving it up.
+      this.attempt.over();
       this.ticked.set([]);
-      this.done.set(made);
       this.free.reload();
+      if (hasDeposit) {
+        this.held.set({ ...made, token });
+        await this.check();
+      } else {
+        this.done.set({ ...made, asked: this.needsApproval() });
+      }
     } catch (error) {
       const problems = problemsIn(error as HttpErrorResponse, [
         ...['services', 'starts_at'],
@@ -798,5 +885,52 @@ export class Booking {
     } finally {
       this.sending.set(false);
     }
+  }
+
+  private mine = (token: string) => `/api/appointments/mine/${encodeURIComponent(token)}/`;
+
+  /** Asks Blendy whether it is booked, or what is still to be paid. */
+  protected async check(): Promise<void> {
+    const made = this.held();
+    if (!made) return;
+    this.problems.set({});
+    try {
+      const { status, to_pay } = await firstValueFrom(
+        this.http.get<Appointment>(this.mine(made.token)),
+      );
+      if (this.held() !== made) return;
+      if (status === 'CONFIRMED' || status === 'REQUESTED') {
+        this.again();
+        this.done.set({ ...made, asked: status === 'REQUESTED' });
+        return;
+      }
+      this.due.set(to_pay);
+      this.isLost.set(!to_pay);
+    } catch (error) {
+      this.problems.set(problemsIn(error as HttpErrorResponse, []));
+    }
+  }
+
+  protected async giveUp(): Promise<void> {
+    const made = this.held();
+    if (!made || this.sending()) return;
+    this.sending.set(true);
+    try {
+      await firstValueFrom(this.http.post(this.mine(made.token) + 'cancel/', {}));
+      this.again();
+    } catch {
+      // It may have been paid or have run out just now.
+      await this.check();
+    } finally {
+      this.sending.set(false);
+    }
+  }
+
+  /** Back to choosing. */
+  protected again(): void {
+    this.held.set(null);
+    this.due.set(null);
+    this.isLost.set(false);
+    this.free.reload();
   }
 }

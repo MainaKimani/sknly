@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, DestroyRef, inject, input, output, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { shillings } from '../shared/catalogue';
 import { Attempt, Problems, problemsIn } from '../shared/sending';
@@ -20,8 +20,8 @@ import { Attempt, Problems, problemsIn } from '../shared/sending';
       <form (submit)="pay($event)">
         @if (failed()) {
           <p class="problem" role="alert">
-            The payment did not go through. Try again. If you have paid already, wait a minute and
-            open this page again.
+            The payment did not go through. Try again. If you have paid already, wait a minute: we
+            email you once it has arrived.
           </p>
         }
         <div class="field">
@@ -64,12 +64,14 @@ export class PayByPhone {
   private http = inject(HttpClient);
   readonly sale = input.required<string>();
   readonly amount = input.required<string>();
+  /** As typed before, if that was on the same page. */
+  readonly phone = input('');
   readonly paid = output();
   /** It may have been paid, or have been cancelled. */
   readonly unsure = output();
 
-  /** As typed at checkout. The order itself does not show it. */
-  protected number = signal<string>(history.state?.phone ?? '');
+  /** At first as typed at checkout. The order itself does not show it. */
+  protected number = linkedSignal<string>(() => this.phone() || (history.state?.phone ?? ''));
   protected sending = signal(false);
   protected problems = signal<Problems>({});
   /** The payment that is waited for. */
