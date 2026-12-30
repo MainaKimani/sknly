@@ -5,6 +5,7 @@ import { Category, Page, Product, slug } from '../shared/catalogue';
 import { collectionRequest } from '../shared/collections';
 import { CONTENT } from '../shared/content';
 import { PageInfo } from '../shared/page-info';
+import { FollowsCurrent } from './follows-current';
 import { NotFound } from './not-found';
 import { ProductCard } from './product-card';
 
@@ -25,7 +26,7 @@ const PRICES = [
 /** Everything, a category, a collection, or what a search finds. The address says which. */
 @Component({
   selector: 'app-listing',
-  imports: [NotFound, ProductCard, RouterLink],
+  imports: [FollowsCurrent, NotFound, ProductCard, RouterLink],
   template: `
     @if (isUnknown()) {
       <app-not-found />
@@ -49,7 +50,7 @@ const PRICES = [
             <p class="lead">{{ text }}</p>
           }
           @if (parts.length) {
-            <nav class="parts" aria-label="Parts of the shop">
+            <nav class="parts" aria-label="Parts of the shop" [appFollowsCurrent]="path()">
               @for (part of parts; track part.path) {
                 <a
                   [routerLink]="part.path"

@@ -4,6 +4,7 @@ import { forkJoin, of } from 'rxjs';
 import { SectionOf } from '../../shared/content';
 import { Pictures } from '../../shared/pictures';
 import { Accent } from '../accent';
+import { FollowsCurrent } from '../follows-current';
 import { SmartLink } from '../smart-link';
 
 const SECONDS = 6.5;
@@ -16,7 +17,7 @@ const SECONDS = 6.5;
  */
 @Component({
   selector: 'app-hero',
-  imports: [Accent, SmartLink],
+  imports: [Accent, FollowsCurrent, SmartLink],
   template: `
     <section
       aria-roledescription="carousel"
@@ -71,7 +72,7 @@ const SECONDS = 6.5;
         <div class="bar" [class.dark]="isDark()" [class.live]="isLive()">
           <div class="wrap">
             <!-- The line of the slide that is shown has filled up. -->
-            <div class="names" (animationend)="show(shown() + 1)">
+            <div class="names" [appFollowsCurrent]="shown()" (animationend)="show(shown() + 1)">
               @for (slide of section().slides; track $index; let place = $index) {
                 <button
                   type="button"

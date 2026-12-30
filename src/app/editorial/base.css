@@ -469,7 +469,8 @@ dialog.panel::backdrop {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html,
+  .follows {
     scroll-behavior: smooth;
   }
   dialog.panel[open] {
