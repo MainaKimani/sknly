@@ -6,6 +6,7 @@ export const content: Content = {
   description:
     'Dresses, suits and skincare from SKNLY in Lavington, Nairobi. Shop online or visit us.',
   menu: [
+    { label: 'Home', path: '/' },
     { label: 'Shop', path: '/shop' },
     { label: 'New in', path: '/collections/new' },
     { label: 'Dresses', path: '/shop/dresses' },

@@ -391,9 +391,7 @@ export class SiteHeader {
     inject(ViewportScroller).setOffset(() => [0, element.querySelector('header')!.offsetHeight]);
   }
 
-  /** The home page is under every address, so it is never marked. */
   protected isHere = (path: string) =>
-    path !== '/' &&
     this.router.lastSuccessfulNavigation()?.finalUrl?.toString().split(/[?#]/)[0] === path;
 
   protected find(finder: HTMLDialogElement): void {
